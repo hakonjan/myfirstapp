@@ -22,16 +22,11 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 #host{height:100dvh;max-width:480px;overflow:hidden;gap:12px}
 .cols{flex:1;min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:flex;flex-direction:column;gap:12px}
 #host[data-view=record] .side,#host:not([data-view=record]) .play-pane{display:none}
-#host:not([data-view=add]) #addbox,#host[data-view=add] .invite,#host[data-view=full] .invite,#host:not([data-view=full]) #fullbox{display:none}
-#fullbox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:3px;margin:-3px}
-#fullbox ol{margin:0;padding:0 0 0 22px;display:grid;gap:14px}#fullbox li{display:list-item;background:none;padding:0;border-radius:0}#fullbox li::marker{font-weight:700}
-#fullbox li button,#fullbox li a{display:grid;place-items:center;width:100%;min-height:48px;margin-top:8px;border-radius:14px;background:var(--paper);color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;text-decoration:none}
+#host:not([data-view=add]) #addbox,#host[data-view=add] .invite{display:none}
 .invite{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center}
 #addbox{flex:1;min-height:0;overflow-y:auto;padding:3px;margin:-3px}
 .slot{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .adder{display:flex;flex-direction:column;gap:14px}
-.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;border:0;margin:0}
-.seg button{flex:1 1 auto;min-height:44px;padding:0;background:none;border-radius:11px;font-size:15px}.seg button[aria-pressed=true]{background:var(--paper)}
 #toQr[hidden],#toRec[hidden]{display:none}
 @media(min-width:860px){
   #host{max-width:1120px;padding-inline:40px}
@@ -47,7 +42,6 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 .disc{width:84%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0 0 8%,#ffffff2b 12%,#fff0 18% 50%,#ffffff2b 62%,#fff0 70%),repeating-radial-gradient(circle,#211a45 0 4px,#312859 5px 6px)}
 .disc.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .play{position:absolute;width:34%;aspect-ratio:1;min-height:0;border-radius:50%;padding:0;background:var(--bg);display:grid;place-items:center}
-#djnote{position:absolute;left:20px;right:20px;bottom:14px;text-align:center;color:#fff;font:700 22px/1.2 Unbounded,sans-serif}
 .play svg{width:42%;fill:var(--ink)}
 .bar{position:absolute;left:28px;right:28px;bottom:24px;height:8px;border-radius:4px;background:#ffffff4d;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
 .back{background:var(--paper);transform:rotateY(180deg);display:flex;flex-direction:column}
@@ -55,8 +49,6 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 .info{padding:14px 20px 18px;text-align:center}
 .back{container-type:inline-size}.year{font:900 19cqw/1 Unbounded,sans-serif;color:var(--pink)}
 .title{font-weight:700;font-size:21px;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}.by{font-size:14px;margin-top:6px;opacity:.75}
-.full{display:flex;gap:6px;margin-top:10px}.full a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
-.full a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .mini{position:absolute;right:14px;top:14px;width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);display:grid;place-items:center}.mini svg{width:22px;fill:var(--ink)}
 /* lists */
 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -79,11 +71,9 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
     <section class="pane play-pane" aria-label="Player">
       <p class="warn" id="gmsg" role="status" hidden></p>
       <div class="slot"><div class="scene"><div class="card" id="card">
-        <div class="face front" id="front"><div class="disc" id="disc"></div><button class="play" id="play" aria-label="Play"></button><p id="djnote" hidden></p><div class="bar" id="bar"><i id="prog"></i></div></div>
-        <div class="face back" id="back" inert><img id="art" alt=""><button class="mini" id="mini" aria-label="Play"></button><div class="info"><div class="year" id="year"></div><div class="title" id="title"></div><div id="artist"></div><div class="by" id="by"></div>
-          <div class="full"><a id="fSpot" target="_blank" rel="noopener">Full song in Spotify</a></div></div></div>
+        <div class="face front" id="front"><div class="disc" id="disc"></div><button class="play" id="play" aria-label="Play"></button><div class="bar" id="bar"><i id="prog"></i></div></div>
+        <div class="face back" id="back" inert><img id="art" alt=""><button class="mini" id="mini" aria-label="Play"></button><div class="info"><div class="year" id="year"></div><div class="title" id="title"></div><div id="artist"></div><div class="by" id="by"></div></div></div>
       </div></div></div>
-      <div class="seg" id="len" role="group" aria-label="How much to play"><button data-s="10">10 s</button><button data-s="20">20 s</button><button data-s="30">30 s</button><button data-s="0">Repeat</button><button data-s="-1">Full</button></div>
       <div class="row"><button class="grow" id="show">Show</button><button class="main grow" id="next">Next song</button></div>
     </section>
     <section class="pane side" aria-label="Add songs">
@@ -96,17 +86,6 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
         <button class="link" id="fresh">Empty and start a new bucket</button>
       </div>
       <div id="addbox"></div>
-      <div id="fullbox">
-        <h2>Full songs from Spotify</h2>
-        <p class="note">Do this once everyone has added their songs. Whoever does it will see the titles.</p>
-        <ol>
-          <li>Copy the shuffled song list.<button id="list">Copy song list</button></li>
-          <li>Paste it into Tune My Music, sign in to Spotify there, and start the transfer.<a href="https://www.tunemymusic.com/transfer/freetext-to-spotify" target="_blank" rel="noopener">Open Tune My Music</a></li>
-          <li>Open the new playlist in Spotify. Turn shuffle and repeat off, play the first song, then hide Spotify.</li>
-        </ol>
-        <p class="note">Each round, press next in Spotify and in here. The number on the record is the song's place in the playlist.</p>
-        <button class="main" id="begin">Start with song 1</button>
-      </div>
     </section>
   </div>
 </main>
@@ -171,31 +150,28 @@ function receive(o){
 let tellT;function tell(){clearTimeout(tellT);tellT=setTimeout(()=>send('/n',{n:deck().length}),300)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by)}else m.set(k,{...s,k,names:[s.by]})}return[...m.values()]}
-let len=load('len',30),order=[];const full=()=>len<0;
-const remaining=()=>(full()&&order.length?order.map(k=>deck().find(s=>s.k===k)).filter(Boolean):deck()).filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
-const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
+const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
 const plural=n=>n===1?'1 song':n+' songs';
 function drawHost(){
   const n=deck().length,by={};for(const s of Object.values(songs))by[s.by]=(by[s.by]||0)+1;
   const r=remaining().length;
   $('count').textContent=plural(n);$('left').textContent=cur?r+' left':'';
   $('who').textContent=n?Object.entries(by).map(([n,c])=>n+' '+c).join(', '):'No songs yet';
-  $('begin').disabled=!order.length||!!cur&&full();$('list').disabled=!n;$('go').disabled=$('next').disabled=$('play').disabled=!n;
+  $('go').disabled=$('next').disabled=$('play').disabled=!n;
   $('go').textContent=cur?'Back to record':'Play';
-  $('show').disabled=!cur;$('next').textContent=!cur?'Play':r?'Next song':full()?'New song list':'Shuffle again';
+  $('show').disabled=!cur;$('next').textContent=!cur?'Play':r?'Next song':'Shuffle again';
 }
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
-function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'&&v!=='full'}
+function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'}
 function openHost(){show('host');$('addbox').append($('add'));
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
 async function freshClip(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview)}return s}
-function choose(){const r=remaining();upcoming=!r.length||full()&&!order.length?null:full()?r[0]:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
+function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
 const audio=$('audio');
 async function draw(){
   say('gmsg','');
-  if(full()||!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
-  if(!upcoming&&full()){if(order.length&&!remaining().length)order=[];save('order:'+room,order);return view('full')}
+  if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){played=[];cur=null;choose();if(!upcoming)return drawHost()}
   cur=upcoming;played.push(cur.k);save('played:'+room,played);upcoming=null;
   const c=$('card');
@@ -204,21 +180,16 @@ async function draw(){
   const mineNow=cur;
   if(cur.s==='d')await cur.ready;
   if(mineNow!==cur)return;
-  if(!full())audio.src=cur.p;setLen(len);sync();if(len>=0)start();choose();drawHost();
+  audio.src=cur.p;start();choose();drawHost();
 }
 function flip(on){$('card').classList.toggle('shown',on);$('back').inert=!on;$('front').inert=on;$('show').textContent=on?'Hide':'Show'}
 function fill(s){if(s!==cur)return;const q=encodeURIComponent(s.a+' '+s.t);
-$('fSpot').href='https://open.spotify.com/search/'+encodeURIComponent(s.a+' '+clean(s.t));
-  $('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent='Dropped in by '+s.names.join(' and ');
+$('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent='Dropped in by '+s.names.join(' and ');
   s.art?$('art').src=s.art:$('art').removeAttribute('src')}
 function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap the record to play.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
-const sync=()=>{const on=!audio.paused&&!audio.ended;for(const b of[$('play'),$('mini')]){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Pause':'Play')}$('disc').classList.toggle('spin',on||full()&&!!cur);if(on)say('gmsg','')};
+const sync=()=>{const on=!audio.paused&&!audio.ended;for(const b of[$('play'),$('mini')]){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Pause':'Play')}$('disc').classList.toggle('spin',on);if(on)say('gmsg','')};
 for(const e of['play','pause','ended'])audio.addEventListener(e,sync);sync();
-function setLen(n){len=n;save('len',n);audio.loop=n===0;const f=n<0;if(f)audio.pause();upcoming=null;$('play').hidden=f&&!!cur;$('mini').hidden=$('bar').hidden=f;$('djnote').hidden=!f||!cur;$('djnote').textContent=f&&cur?'Song '+(order.indexOf(cur.k)+1||'?'):'';for(const b of $('len').children)b.setAttribute('aria-pressed',String(+b.dataset.s===n))}
-for(const b of $('len').children)b.onclick=()=>{setLen(+b.dataset.s);if(full())view('full');else if($('host').dataset.view==='full')view('record');drawHost()};setLen(len);
-audio.addEventListener('timeupdate',()=>{const d=audio.duration||30,end=len>0?Math.min(len,d):d;
-  if(len>0&&len<30&&audio.currentTime>=end){audio.pause();audio.currentTime=0}
-  $('prog').style.width=Math.min(100,audio.currentTime/end*100)+'%'});
+audio.addEventListener('timeupdate',()=>{$('prog').style.width=Math.min(100,audio.currentTime/(audio.duration||30)*100)+'%'});
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
 const toggle=()=>!cur?draw():audio.paused?start():audio.pause();
 $('play').onclick=$('mini').onclick=toggle;
@@ -226,20 +197,12 @@ $('show').onclick=()=>flip(!$('card').classList.contains('shown'));
 $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
-$('toRec').onclick=()=>view($('host').dataset.view==='full'?'record':'qr');
-let lT;$('list').onclick=async()=>{
-  let r=deck().filter(s=>!played.includes(s.k));if(!r.length){played=[];r=deck()}
-  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
-  order=r.map(s=>s.k);cur=null;upcoming=null;flip(false);setLen(-1);save('order:'+room,order);save('played:'+room,played);drawHost();
-  const ok=await copyText(r.map(s=>s.a+' - '+clean(s.t)).join('\n'));
-  $('list').textContent=ok?'Copied '+plural(r.length):'Copy failed';clearTimeout(lT);lT=setTimeout(()=>$('list').textContent='Copy again (new order)',4000)};
-$('begin').onclick=()=>{view('record');draw()};
-$('fSpot').addEventListener('click',()=>audio.pause());
+$('toRec').onclick=()=>view('qr');
 let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove every song';setTimeout(()=>{armed=0;$('fresh').textContent='Empty and start a new bucket'},4000)}else{armed=0;$('fresh').textContent='Empty and start a new bucket';newRoom()}};
 function newRoom(){
   if(room&&isHost)for(const i of Object.keys(songs))clients.forEach(c=>c.publish(base()+'/s/'+i,'',{retain:true}));
   const old=clients;clients=[];setTimeout(()=>old.forEach(c=>c.end()),500);
-  room=rid(8);isHost=true;save('host',room);songs={};played=[];order=[];cur=upcoming=null;mine=[];audio.pause();flip(false);setLen(len);
+  room=rid(8);isHost=true;save('host',room);songs={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine()}
 async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch{const t=el('textarea',{value:x});document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}}
 let cT;$('copy').onclick=async()=>{$('copy').textContent=await copyText(link())?'Copied':'Copy failed';clearTimeout(cT);cT=setTimeout(()=>$('copy').textContent='Copy link',2000)};
@@ -284,6 +247,6 @@ function drawMine(){$('myhead').textContent=mine.length?'Your songs: '+mine.leng
 
 /* ---------- boot ---------- */
 if(!room)setTimeout(newRoom);
-else{if(isHost){songs=load('songs:'+room,{});played=load('played:'+room,[]);order=load('order:'+room,[]);openHost()}else show('guest');drawMine();connect()}
+else{if(isHost){songs=load('songs:'+room,{});played=load('played:'+room,[]);openHost()}else show('guest');drawMine();connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
