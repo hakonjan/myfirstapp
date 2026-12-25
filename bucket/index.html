@@ -3,8 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Song bucket</title>
 <meta name="theme-color" content="#ffc928">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Unbounded:wght@700;900&display=swap">
+<meta name="description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
+<meta property="og:type" content="website"><meta property="og:title" content="Song bucket: guess the year of your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
+<meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(vendor/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Unbounded;font-weight:700;font-display:swap;src:url(vendor/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(vendor/unbounded-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(vendor/figtree-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:Unbounded;font-weight:700;font-display:swap;src:url(vendor/unbounded-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(vendor/unbounded-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
 :root{--bg:#ffc928;--ink:#211a45;--pink:#f2407b;--paper:#fffdf6;--soft:#ffe38a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -30,7 +39,7 @@ input[type=range]{padding:0;min-height:44px;background:none;accent-color:var(--i
 .slot{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .adder{display:flex;flex-direction:column;gap:14px}
 #toQr[hidden],#toRec[hidden]{display:none}
-@media(min-width:860px){
+@media(min-width:860px) and (min-height:501px){
   #host{max-width:1120px;padding-inline:40px}
   .cols{grid-template-columns:1fr 1fr;gap:56px}.pane{grid-area:auto;display:flex!important}
   #toQr,#go{display:none}
@@ -40,20 +49,34 @@ input[type=range]{padding:0;min-height:44px;background:none;accent-color:var(--i
 .card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .card.shown{transform:rotateY(180deg)}.card.instant{transition:none}
 .face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 0 -4px #211a4526}
-.front{background:var(--pink);display:grid;place-items:center}
+/* phone held sideways: controls beside the card */
+@media(orientation:landscape) and (max-height:500px){
+  #host{flex-direction:row-reverse;max-width:820px;gap:20px}#host>.top{flex-direction:column;align-items:stretch;justify-content:flex-start;width:130px;text-align:center}
+  .play-pane{flex-direction:row;gap:20px}.play-pane .slot{align-self:stretch}#next{min-width:140px;align-self:center}#gmsg{align-self:center;max-width:180px}
+  .invite{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:8px 20px}.invite .slot{grid-row:1/20;height:calc(100dvh - 36px)}.invite>:not(.slot){grid-column:2}.invite button{min-height:44px}
+}
+.front{container-type:inline-size;background:var(--pink);display:grid;place-items:center}
 .disc{width:84%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0 0 8%,#ffffff2b 12%,#fff0 18% 50%,#ffffff2b 62%,#fff0 70%),repeating-radial-gradient(circle,#211a45 0 4px,#312859 5px 6px)}
 .disc.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .play{position:absolute;width:34%;aspect-ratio:1;min-height:0;border-radius:50%;padding:0;background:var(--bg);display:grid;place-items:center}
 .play svg{width:42%;fill:var(--ink)}
-.bar{position:absolute;left:28px;right:28px;bottom:24px;height:8px;border-radius:4px;background:#ffffff4d;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
+.bar{position:absolute;left:28px;right:28px;bottom:6.5cqw;height:8px;border-radius:4px;background:#ffffff4d;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
 .back{background:var(--paper);transform:rotateY(180deg);display:flex;flex-direction:column}
 .pics{flex:1 1 0;min-height:0;display:flex;gap:4px;background:var(--soft)}.pics img{flex:1;width:0;height:100%;object-fit:cover}
 .flipper{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border-radius:28px}.flipper:focus-visible{outline-offset:-6px}
-.tip{position:absolute;left:0;right:0;bottom:42px;text-align:center;color:#fff;font-weight:700;pointer-events:none}
+.tip{position:absolute;left:0;right:0;bottom:max(24px,12cqw);text-align:center;color:#fff;font-weight:700;font-size:min(19px,6.4cqw);pointer-events:none}
 .info{padding:14px 20px 18px;text-align:center}
 .back{container-type:inline-size}.year{font:900 19cqw/1 Unbounded,sans-serif;color:var(--pink)}
 .title{font-weight:700;font-size:21px;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}.by{font-size:14px;margin-top:6px;opacity:.75}
 .mini{position:absolute;right:14px;top:14px;width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);display:grid;place-items:center}.mini svg{width:22px;fill:var(--ink)}
+/* who is in */
+.people{display:flex;gap:14px;justify-content:safe center;overflow-x:auto;min-height:76px;scrollbar-width:none}.people>div{flex:none;width:58px;font-size:14px;line-height:1.2;text-align:center}
+.people .face-pic{width:44px;margin:0 auto 4px}.people b,.people span.n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links{display:flex;justify-content:center;gap:18px}.links .link{font-size:15px;white-space:nowrap}
+#tray{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;border-radius:18px;padding:8px 8px 8px 18px;font-weight:700}#tray button{min-height:44px;color:var(--ink)}
+.adder.finding #mylist,.adder.finding #hint,.adder.finding .mine-head,.adder.finding #own,.adder.finding #next-up,.adder:not(.finding) #tray{display:none}
+dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:24px;overflow-y:auto}dialog::backdrop{background:#211a45b3}
+#about li{display:list-item;background:none;padding:0;border-radius:0}#about h2:focus{outline:0}dialog h2{margin:22px 0 8px}dialog h2:first-child{margin-top:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog p+p{margin-top:8px}dialog .main{width:100%;margin-top:22px}
 /* who is joining */
 .join{display:flex;flex-direction:column;gap:14px;text-align:center}
 .face-pic{width:min(56%,190px);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center}.face-pic svg{width:54%;fill:var(--ink);opacity:.35}.face-pic img{width:100%;height:100%;object-fit:cover}
@@ -75,7 +98,7 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
 </style></head><body>
 <p class="warn" id="net" role="status" hidden></p>
 <main id="host" data-view="qr" hidden>
-  <div class="row top"><b id="count" aria-live="polite"></b><span id="left"></span>
+  <div class="row top"><b id="count" aria-live="polite"></b>
     <button id="toQr">Show QR</button><button id="toRec">Done</button></div>
   <div class="cols">
     <section class="pane play-pane" aria-label="Player">
@@ -88,13 +111,14 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
     </section>
     <section class="pane side" aria-label="Add songs">
       <div class="invite">
-        <h2>Scan to drop in songs</h2>
+        <h2>Scan to add songs</h2>
         <div class="slot"><div class="qr" id="qr"></div></div>
-        <p class="note" id="who"></p>
+        <p id="intro">Everyone adds songs from their phone. Press play, hear 30 seconds, and guess the year, artist and title.</p>
+        <div class="people" id="who"></div>
         <div class="row"><button class="grow" id="copy">Copy link</button><button class="grow" id="mine">Add my songs</button></div>
         <button id="ai">Let AI pick songs</button>
         <button class="main" id="go">Play</button>
-        <button class="link" id="fresh">Empty and start a new bucket</button>
+        <div class="links"><button class="link" id="fresh">Start over</button><button class="link" data-about>Help and privacy</button></div>
       </div>
       <div id="addbox"></div>
       <form id="aibox">
@@ -114,7 +138,7 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
   <h1 style="font-size:26px">Who's joining?</h1>
   <input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name">
   <div class="face-pic" id="preview"></div>
-  <p>Add a photo of yourself. It shows on the card when your song is revealed.</p>
+  <p>Add a photo of yourself. It shows on the card when your song is revealed, and only people in this game can see it.</p>
   <div class="row"><button class="grow" id="take">Take photo</button><button class="grow" id="upload">Upload photo</button></div>
   <input type="file" id="cam" accept="image/*" capture="user" hidden><input type="file" id="file" accept="image/*" hidden>
   <p class="warn" id="jmsg" role="status" hidden></p>
@@ -126,15 +150,26 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
   <input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist">
   <p class="warn" id="amsg" role="status" hidden></p>
   <ul id="results"></ul>
-  <div class="row top"><h2 id="myhead"></h2><span class="note" id="total"></span></div>
+  <div class="row top mine-head"><h2 id="myhead"></h2><span class="note" id="total"></span></div>
   <p class="note" id="hint">Check the year: remasters often show a later one. Tap it to fix it.</p>
   <ul id="mylist"></ul>
-  <a class="link" id="own" href="./">Start your own bucket</a>
+  <p class="note" id="next-up">That's it. The host plays the songs on the main screen, and you can keep adding more here.</p>
+  <div class="links" id="own"><a class="link" href="./">Start your own game</a><button class="link" data-about>Help and privacy</button></div>
+  <div id="tray"><span id="trayN" aria-live="polite"></span><button id="trayGo">See my songs</button></div>
  </div>
 </div></main>
+<dialog id="about" aria-label="Help and privacy">
+  <h2 tabindex="-1" autofocus>How to play</h2>
+  <ol><li>Open Song bucket on the screen that plays the music.</li><li>Everyone scans the code and adds songs from their phone.</li><li>Press play and guess the year, artist and title.</li><li>Tap the card to reveal the answer.</li></ol>
+  <h2>Privacy</h2>
+  <p>There are no accounts and no tracking. Your name, photo and songs are encrypted before they leave your phone, so only people with the game's link can read them.</p>
+  <p>They travel through two public relay services, HiveMQ and EMQX, which may keep the encrypted copy until the host starts over. To remove your photo, tap your name.</p>
+  <p>Song searches go to Apple and Deezer, who also provide the 30-second previews. Requests for AI songs go to Pollinations, and years are checked with MusicBrainz.</p>
+  <button class="main" id="aboutX">Close</button>
+</dialog>
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script>{
 // No server: phones pass songs through two free public MQTT relays. Every phone also keeps its own copy.
 // Everything sent is encrypted with a key made from the code in the link, so the relays can't read it.
@@ -169,7 +204,7 @@ async function connect(){
     c.on('connect',()=>{c.subscribe(isHost?[r.topic+'/s/+',r.topic+'/p/+']:r.topic+'/n',{qos:1});
       // resend own songs and photo, in case a relay forgot them
       for(const s of mine)send('/s/'+s.i,s,[c]);
-      if(photo&&load('joined:'+room,0))send('/p/'+pid,{pid,img:photo},[c]);
+      if(photo&&load('joined:'+room,0))send('/p/'+pid,{pid,n:load('name',''),img:photo},[c]);
       if(isHost)tell();status()});
     c.on('close',status);c.on('error',()=>{});
     let inbox=Promise.resolve();
@@ -181,7 +216,7 @@ async function connect(){
 let stT;function status(){clearTimeout(stT);if(online())say('net','');else stT=setTimeout(()=>{if(!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
 
 /* ---------- host ---------- */
-let songs={},photos={},played=[],cur=null,upcoming=null;
+let songs={},photos={},people={},played=[],cur=null,upcoming=null;
 const okUrl=u=>typeof u==='string'&&/^https:\/\/[\w.-]+\.(apple\.com|mzstatic\.com|dzcdn\.net|deezer\.com)\//.test(u)?u:'';
 const str=(v,n)=>String(v??'').slice(0,n);
 function receive(o){
@@ -193,7 +228,7 @@ function receive(o){
 function receivePhoto(o){
   if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20)return;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
-  save('photos:'+room,photos);if(cur)pictures(cur);
+  if(o.n)people[o.pid]=str(o.n,24);save('people:'+room,people);save('photos:'+room,photos);if(cur)pictures(cur);drawHost();
 }
 let tellT;function tell(){clearTimeout(tellT);tellT=setTimeout(()=>send('/n',{n:deck().length}),300)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
@@ -202,14 +237,19 @@ const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
 const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
 const plural=n=>n===1?'1 song':n+' songs';
 function drawHost(){
-  const n=deck().length,by={};for(const s of Object.values(songs))by[s.by]=(by[s.by]||0)+1;
-  const r=remaining().length;
-  $('count').textContent=plural(n);$('left').textContent=cur?r+' left':'';
-  $('who').textContent=n?Object.entries(by).map(([n,c])=>n+' '+c).join(', '):'No songs yet';
-  $('go').disabled=$('next').disabled=$('play').disabled=!n;
-  $('go').textContent=cur?'Back to record':'Play';
-  $('reveal').disabled=$('tip').hidden=!cur;$('next').textContent=!cur?'Play':r?'Next song':'Shuffle again';
+  const d=deck(),n=d.length,r=remaining().length;
+  $('count').textContent=cur?'Song '+Math.max(1,n-r)+' of '+n:n?plural(n)+' in the bucket':'Song bucket';
+  // everyone who joined, with how many songs they added
+  const g=new Map;for(const[p,name]of Object.entries(people))g.set(p,{name,p,c:0});
+  for(const s of Object.values(songs)){const k=s.pid||s.by,e=g.get(k)||{name:s.by,p:s.pid,c:0};e.name=s.by;e.c++;g.set(k,e)}
+  $('who').replaceChildren(...[...g.values()].map(e=>{const f=el('div',{className:'face-pic'});photos[e.p]?f.append(el('img',{src:photos[e.p],alt:''})):f.innerHTML=PERSON;
+    return el('div',{},f,el('b',{textContent:e.name}),el('span',{className:'n',textContent:plural(e.c)}))}));
+  $('intro').hidden=g.size>0;$('who').hidden=!g.size;$('go').hidden=!n;$('fresh').hidden=!g.size;
+  $('next').disabled=$('play').disabled=!n;
+  $('go').textContent=cur?'Back to the game':'Play';
+  $('reveal').disabled=$('tip').hidden=!cur;$('next').textContent=!cur?'Play':r?'Next song':'Play all again';
 }
+const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
 function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'&&v!=='ai'}
 function openHost(){show('host');$('addbox').append($('add'));
@@ -250,11 +290,11 @@ $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
 $('toRec').onclick=()=>view('qr');
-let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove every song';setTimeout(()=>{armed=0;$('fresh').textContent='Empty and start a new bucket'},4000)}else{armed=0;$('fresh').textContent='Empty and start a new bucket';newRoom()}};
+let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove all songs';setTimeout(()=>{armed=0;$('fresh').textContent='Start over'},4000)}else{armed=0;$('fresh').textContent='Start over';newRoom()}};
 function newRoom(){
   if(isHost&&R)for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i),'/n'])clients.forEach(c=>c.publish(R.topic+t,'',{retain:true}));
   const old=clients;clients=[];R=null;setTimeout(()=>old.forEach(c=>c.end()),500);
-  room=rid(16);isHost=true;save('host',room);songs={};photos={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);
+  room=rid(16);isHost=true;save('host',room);songs={};photos={};people={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine();openAdd()}
 async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch{const t=el('textarea',{value:x});document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}}
 let cT;$('copy').onclick=async()=>{$('copy').textContent=await copyText(link())?'Copied':'Copy failed';clearTimeout(cT);cT=setTimeout(()=>$('copy').textContent='Copy link',2000)};
@@ -268,15 +308,14 @@ let mine=room?load('mine:'+room,[]):[];
 // each person has an id, a name and maybe a photo, remembered on their own phone
 let pid=load('pid','')||rid(10),photo=load('photo','');save('pid',pid);
 $('name').value=load('name','');
-const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const avatar=(id)=>photo?$(id).replaceChildren(el('img',{src:photo,alt:''})):$(id).innerHTML=PERSON;
 function drawMe(){avatar('preview');avatar('mePic');$('meName').textContent=$('name').value.trim();
-  $('joinOk').disabled=!photo;$('joinSkip').textContent=photo?'Remove photo':'Skip photo'}
+  $('joinOk').hidden=!photo;$('joinSkip').textContent=photo?'Remove photo':'Skip photo'}
 function openAdd(edit){const j=edit||!load('joined:'+room,0);$('join').hidden=!j;$('adder').hidden=j;$('own').hidden=isHost;say('jmsg','');drawMe()}
 function joined(){
   const n=$('name').value.trim();if(!n){say('jmsg','Add your name first.');$('name').focus();return}
   save('name',n);save('joined:'+room,1);
-  send('/p/'+pid,{pid,img:photo});if(isHost)receivePhoto({pid,img:photo});
+  send('/p/'+pid,{pid,n:load('name',''),img:photo});if(isHost)receivePhoto({pid,n:load('name',''),img:photo});
   for(const s of mine)if(s.by!==n||s.pid!==pid){s.by=n;s.pid=pid;put(s)}
   openAdd();scrollTo(0,0)}
 $('joinOk').onclick=joined;
@@ -301,7 +340,7 @@ async function find(q){if(Date.now()>appleDown){try{const r=await apple(q);if(r.
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,600)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
 // results stay while songs are added, so several can be picked from one search
 let found=[];const mineHas=s=>mine.some(m=>m.s===s.s&&m.id===s.id);
-function drawFound(){$('results').replaceChildren(...found.map(s=>{const has=mineHas(s),b=el('button',{textContent:has?'Added':'Add',disabled:has});b.onclick=()=>addSong(s,b);
+function drawFound(){$('adder').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const has=mineHas(s),b=el('button',{textContent:has?'Added':'Add',disabled:has});b.onclick=()=>addSong(s,b);
   return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
 async function search(){const q=$('q').value.trim(),n=++qN;if(q.length<2){found=[];drawFound();return}
   try{const r=await find(q);if(n!==qN)return;say('amsg',r.length?'':'No songs found. Try the artist and title together.');
@@ -312,7 +351,8 @@ async function addSong(s,b){
   if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null);s.y=(r?.release_date||'').slice(0,4)}
   const o={...s,i:rid(12),by:load('name','')||'Someone',pid};mine.unshift(o);put(o);
   say('amsg','');drawMine()}
-function drawMine(){$('myhead').textContent=mine.length?'Your songs: '+mine.length:'No songs yet';$('hint').hidden=!mine.length;
+$('trayGo').onclick=()=>{$('q').value='';qN++;found=[];drawFound();($('host').hidden?window:$('addbox')).scrollTo(0,0)};
+function drawMine(){$('trayN').textContent=mine.length?plural(mine.length)+' added':'Nothing added yet';$('next-up').hidden=!mine.length||isHost;$('myhead').textContent=mine.length?'Your songs: '+mine.length:'No songs yet';$('hint').hidden=!mine.length;
   $('mylist').replaceChildren(...mine.map(s=>{
     const y=el('input',{value:s.y,inputMode:'numeric',maxLength:4,placeholder:'Year',ariaLabel:'Year of '+s.t});
     y.onchange=()=>{if(/^(19|20)\d\d$/.test(y.value)){s.y=y.value;put(s)}else y.value=s.y};
@@ -368,8 +408,11 @@ let picking=false;$('aibox').onsubmit=async e=>{e.preventDefault();if(picking)re
   catch{say('aimsg','The free AI did not answer. Wait a minute and try again.')}
   finally{picking=false;$('aiGo').disabled=false}};
 
+for(const b of document.querySelectorAll('[data-about]'))b.onclick=()=>$('about').showModal();
+$('aboutX').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close()};
+
 /* ---------- boot ---------- */
 if(!room)setTimeout(newRoom);
-else{if(isHost){songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});openHost()}else show('guest');drawMine();openAdd();connect()}
+else{if(isHost){songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});openHost()}else show('guest');drawMine();openAdd();connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
