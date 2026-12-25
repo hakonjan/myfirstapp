@@ -22,7 +22,9 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 #host{height:100dvh;max-width:480px;overflow:hidden;gap:12px}
 .cols{flex:1;min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:flex;flex-direction:column;gap:12px}
 #host[data-view=record] .side,#host:not([data-view=record]) .play-pane{display:none}
-#host:not([data-view=add]) #addbox,#host[data-view=add] .invite{display:none}
+#host:not([data-view=add]) #addbox,#host:not([data-view=ai]) #aibox,#host[data-view=add] .invite,#host[data-view=ai] .invite{display:none}
+#aibox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:3px;margin:-3px}#aibox label{display:grid;gap:8px;font-weight:700}
+input[type=range]{padding:0;min-height:44px;background:none;accent-color:var(--ink)}
 .invite{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center}
 #addbox{flex:1;min-height:0;overflow-y:auto;padding:3px;margin:-3px}
 .slot{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
@@ -90,10 +92,19 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
         <div class="slot"><div class="qr" id="qr"></div></div>
         <p class="note" id="who"></p>
         <div class="row"><button class="grow" id="copy">Copy link</button><button class="grow" id="mine">Add my songs</button></div>
+        <button id="ai">Let AI pick songs</button>
         <button class="main" id="go">Play</button>
         <button class="link" id="fresh">Empty and start a new bucket</button>
       </div>
       <div id="addbox"></div>
+      <form id="aibox">
+        <h1 style="font-size:26px">Let AI pick songs</h1>
+        <label>What kind of music?<input id="aiq" placeholder="80s rock music" maxlength="120" autocomplete="off"></label>
+        <label><span>Number of songs: <output id="ain">20</output></span><input type="range" id="aiNum" min="5" max="50" step="5" value="20"></label>
+        <button class="main" id="aiGo">Add songs</button>
+        <p class="warn" id="aimsg" role="status" hidden></p>
+        <p class="note">You won't see the titles, so you can play too. Your request goes to Pollinations, a free AI service.</p>
+      </form>
     </section>
   </div>
 </main>
@@ -188,6 +199,7 @@ let tellT;function tell(){clearTimeout(tellT);tellT=setTimeout(()=>send('/n',{n:
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,{...s,k,names:[s.by],pids:s.pid?[s.pid]:[]})}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
+const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
 const plural=n=>n===1?'1 song':n+' songs';
 function drawHost(){
   const n=deck().length,by={};for(const s of Object.values(songs))by[s.by]=(by[s.by]||0)+1;
@@ -199,7 +211,7 @@ function drawHost(){
   $('reveal').disabled=$('tip').hidden=!cur;$('next').textContent=!cur?'Play':r?'Next song':'Shuffle again';
 }
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
-function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'}
+function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'&&v!=='ai'}
 function openHost(){show('host');$('addbox').append($('add'));
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
@@ -223,7 +235,7 @@ function flip(on){$('card').classList.toggle('shown',on);$('back').inert=!on;$('
 // photos of whoever added the song, or the album cover if nobody has one
 function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean),l=p.length?p.slice(0,3):s.art?[s.art]:[];$('pics').replaceChildren(...l.map(src=>el('img',{src,alt:''})))}
 function fill(s){if(s!==cur)return;
-$('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent='Dropped in by '+s.names.join(' and ');
+$('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent=s.names.join()==='AI'?'Picked by AI':'Dropped in by '+s.names.join(' and ');
   pictures(s)}
 function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap the play button.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
 const sync=()=>{const on=!audio.paused&&!audio.ended;for(const b of[$('play'),$('mini')]){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Pause':'Play')}$('disc').classList.toggle('spin',on);if(on)say('gmsg','')};
@@ -303,6 +315,41 @@ function drawMine(){$('myhead').textContent=mine.length?'Your songs: '+mine.leng
     y.onchange=()=>{if(/^(19|20)\d\d$/.test(y.value)){s.y=y.value;put(s)}else y.value=s.y};
     const x=el('button',{className:'x',textContent:'Remove'});x.onclick=()=>{mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine()};
     return el('li',{},el('div',{className:'t',style:'padding-left:8px'},el('b',{textContent:s.t}),el('span',{textContent:s.a})),y,x)}))}
+
+/* ---------- AI picks (host only) ---------- */
+$('ai').onclick=()=>{say('aimsg','');view('ai')};
+$('aiNum').oninput=()=>$('ain').textContent=$('aiNum').value;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),flat=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^\p{L}\p{N}]/gu,'');
+async function askAI(q,n){
+  const have=deck().slice(-40).map(s=>s.t).join('; ');
+  const p='Pick '+n+' real, well-known songs for a music guessing game. Theme: "'+q+'". Every song must fit the theme. Vary the artists: at most 2 songs each. Use the year the song was FIRST released, never a remaster or compilation year.'+(have?' Do not pick any of these: '+have+'.':'')+' Reply with only the songs, one per line, exactly like this: Artist | Title | Year';
+  for(let i=0;i<3;i++){
+    const c=new AbortController,t=setTimeout(()=>c.abort(),60000);let x='',ok=false;
+    try{const a=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+'?seed='+Math.floor(Math.random()*1e6),{signal:c.signal});x=await a.text();ok=a.ok}catch{}finally{clearTimeout(t)}
+    if(ok){const l=x.split('\n').map(v=>v.replace(/^[\s\-*\d.)]*(?=[^|]*\|)/,m=>/^\s*\d+\s*$/.test(m)?m:/[.)\-*]/.test(m)?'':m).split('|').map(w=>w.trim().replace(/^["'*]+|["'*]+$/g,''))).filter(v=>v.length>=3&&v[0]&&v[1]&&/^(19|20)\d\d/.test(v[2])).map(v=>({a:v[0],t:v[1],y:v[2].slice(0,4)}));if(l.length)return l}
+    if(i<2)for(let k=Math.min(60,+(/after (\d+)s/i.exec(x)||[0,5])[1]+1);k>0;k--){say('aimsg','The free AI is busy. Trying again in '+k+' s.');await wait(1000)}
+    say('aimsg','AI is choosing songs…');
+  }
+  throw Error('ai')}
+// find a playable clip for a song the AI named
+async function clip(w){
+  const fits=x=>{const A=flat(x.a),B=flat(w.a),T=flat(clean(x.t)),W=flat(clean(w.t));return A&&B&&(A.includes(B)||B.includes(A))&&T&&W&&(T.startsWith(W)||W.startsWith(T))};
+  const bad=x=>/karaoke|tribute|live|remix|cover|instrumental|acoustic|demo/i.test(x.t)&&!/live|remix|acoustic/i.test(w.t);
+  const best=l=>{const f=l.filter(fits);return f.find(x=>!bad(x))};
+  let h;try{h=best(await deezer(w.a+' '+w.t))}catch{}
+  if(!h&&Date.now()>appleDown)try{h=best(await apple(w.a+' '+w.t))}catch{appleDown=Date.now()+60000}
+  return h&&{...h,t:clean(h.t),y:w.y}}
+let picking=false;$('aibox').onsubmit=async e=>{e.preventDefault();if(picking)return;
+  const q=$('aiq').value.trim(),n=+$('aiNum').value;if(!q){say('aimsg','Write what kind of music you want.');$('aiq').focus();return}
+  picking=true;$('aiGo').disabled=true;$('aiq').blur();say('aimsg','AI is choosing songs…');const code=room;
+  try{const list=await askAI(q,Math.ceil(n*1.35)+2),seen=new Set(deck().map(s=>s.k));let got=0,at=0;
+    const worker=async()=>{while(got<n&&at<list.length){const f=await clip(list[at++]);if(room!==code)return;
+      if(f&&got<n&&!seen.has(key(f))){seen.add(key(f));got++;receive({...f,i:rid(12),by:'AI',pid:''});say('aimsg','Finding songs: '+got+' of '+n)}}};
+    await Promise.all([1,2,3].map(worker));if(room!==code)return;
+    if(got>=n){say('aimsg','');view(cur?'record':'qr')}
+    else say('aimsg',got?'Added '+got+' of '+n+'. Tap Add songs again for more.':'None of the songs had a clip. Try other words.')}
+  catch{say('aimsg','The free AI did not answer. Wait a minute and try again.')}
+  finally{picking=false;$('aiGo').disabled=false}};
 
 /* ---------- boot ---------- */
 if(!room)setTimeout(newRoom);
