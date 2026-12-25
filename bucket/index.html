@@ -493,7 +493,7 @@ function put(s){save('mine:'+room,mine);send('/s/'+s.i,s);if(isHost)receive(s)}
 function jsonp(url,ms=6000){return new Promise((ok,no)=>{const cb='cb'+rid(10),sc=document.createElement('script');
   const end=(f,v)=>{clearTimeout(t);sc.remove();window[cb]=()=>{};f(v)};const t=setTimeout(()=>end(no,Error('timeout')),ms);
   window[cb]=d=>end(ok,d);sc.onerror=()=>end(no,Error('blocked'));sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(sc)})}
-const album=v=>(v||'').replace(/ - (Single|EP)$/,'');
+const album=v=>(v||'').replace(/ - (Single|EP)$/,'').replace(/\s*[(\[][^)\]]*\b(deluxe|remaster(ed)?|expanded|anniversary|edition|bonus)\b[^)\]]*[)\]]/gi,'').trim()||v||'';
 async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&term='+encodeURIComponent(q),4000);
   return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId)}))}
 async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=25&output=jsonp&q='+encodeURIComponent(q));
