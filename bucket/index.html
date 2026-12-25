@@ -14,7 +14,7 @@
 :root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--card:#ff6a4d;--gap:12px;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--room);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--room);color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;overflow-x:clip}
+body{margin:0;color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;overflow-x:clip}
 ::selection{background:var(--card);color:var(--ink)}
 h1,h2,p{margin:0}h1,h2,.loud{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}h1{font-size:28px}h2{font-size:20px}
 svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -45,12 +45,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="people-i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.900-6.200 6.500-6.200s6.500 2.200 6.500 6.200M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.200.8 3.500 2.800 3.500 5.700"/></symbol><symbol id="help-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700v.1"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
 <symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
 </defs></svg>
+<div id="wall" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
 <p class="msg" id="net" role="status" hidden></p>
 <style>
 /* ---- first screen ---- */
 #land{position:relative;overflow:hidden;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center}
-/* three equal rows of party covers, drifting past each other. They are dimmed so the two cards stay in front */
-#wall{position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));overflow:hidden}#wall::after{content:'';position:absolute;inset:0;background:#2a0c2080}
+/* three equal rows of party covers behind every screen, drifting past each other. Dimmed on the start screen, and darker in the game,
+   where text sits right on them: even over a white cover the smallest text keeps a contrast of 5 to 1 */
+#wall{position:fixed;z-index:-1;inset:0 0 auto;height:100vh;height:100lvh;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));overflow:hidden}#wall::after{content:'';position:absolute;inset:0;background:#2a0c20bf}[data-on=land] #wall::after{background:#2a0c2080}
 .row{display:flex;width:max-content;height:100%;animation:drift 110s linear infinite}.row:nth-child(2){animation-direction:reverse;animation-duration:140s}.row img{height:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--lift);flex:none}@keyframes drift{to{transform:translateX(-50%)}}
 /* the two cards: same look, order and proportions as the cards in the game */
 .fan{position:relative;width:100%;height:100%;min-height:0;container-type:size}
@@ -80,7 +82,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 @media(orientation:landscape) and (max-height:500px){#mix{max-width:900px;grid-template-columns:1fr 300px;grid-template-rows:48px minmax(0,1fr);gap:10px 20px}.head{grid-column:auto}#mix .head{flex-wrap:nowrap;grid-column:1/3;grid-row:1}#mix .head .loud{flex:1;order:0}.composer{align-content:end;overflow-y:auto}.tweak{display:none}}
 </style>
 <main id="land" hidden>
-  <div id="wall" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
   <div class="fan" aria-hidden="true">
     <div class="gc a"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/><path d="M100 3.500A96.500 96.500 0 0 1 183.600 148.200" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round"/></svg><p>Tap the card to reveal</p></div>
     <div class="gc b"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1738156684532-b79bfb589344?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.62&amp;fp-z=1.25&amp;w=720&amp;h=660&amp;q=70"><div class="info"><div class="gt">Dancing Queen</div><div class="ga">ABBA</div><dl class="facts"><dt>Album</dt><dd>Arrival</dd><dt>Year</dt><dd>1976</dd><dt>Added by</dt><dd>Leo</dd></dl></div></div>
@@ -161,7 +162,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who,#host #count{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #count{flex:none;color:var(--soft);margin-left:6px}.head .who b,#host #count{font-size:clamp(22px,2.5vw,32px)}#tally{font-size:18px;font-weight:600}[data-live] #tally{display:none}
   #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}
   .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
-  #host[data-view=qr][data-live] #shut{display:none}#host[data-view=add] #shut{position:absolute;z-index:3;top:76px;right:20px;width:44px;height:44px;padding:0;border-radius:50%}
+  #host[data-view=qr][data-live] #shut{display:none}#host[data-view=add] #shut{position:absolute;z-index:3;top:90px;right:34px;width:44px;height:44px;padding:0;border-radius:50%}
   #songsT{margin-right:56px;min-height:44px;align-content:center}
   /* the QR card is as tall as the song card, with the code readable from the back of the room */
   #lobby{grid-template-rows:minmax(0,1fr);gap:0}.acts{display:none}.mid{display:grid}.mid>.ticket{margin:0;width:100%;height:100%;align-content:space-evenly;padding:18px 22px;gap:0}.ticket h2{font-size:26px}#qr{width:var(--qr)}.pin p{font-size:15px}.pin b{font-size:18px}.pin strong{font-size:min(78px,var(--qr)*.205);margin-top:2px}
@@ -188,7 +189,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   .game{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.dock{align-self:end;flex-wrap:wrap}.dock .hot{flex:1 0 100%;order:-1}
   #lobby{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.acts{align-self:end}.acts button{min-height:46px}
   .mid{flex-direction:row;align-items:center;justify-content:center}.mid>.ticket{margin:0}#qr{width:min(100dvh - 200px,240px)}.pin strong{font-size:30px}
-  #addbox{margin-right:225px}
+  #host #addbox{margin-right:225px}
 }
 </style>
 <main id="host" data-view="qr" hidden>
@@ -236,9 +237,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .ask{flex:1;align-content:center;gap:16px;text-align:center;justify-items:center}.ask h1{font-size:32px}.ask p{max-width:34ch}.ask input{text-align:center;font-size:22px;min-height:64px}
 .big{width:clamp(76px,26dvh,230px)}
 @media(max-height:500px){.ask{gap:8px}.ask h1{font-size:24px}.foot{grid-auto-flow:column;grid-auto-columns:1fr}.foot button{min-height:52px;font-size:16px}.foot .pair{gap:8px}.state{padding:14px}.state .pic{width:52px}}
-.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--room) 14px);z-index:2}.foot button{width:100%}
+.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}
+/* the host adds songs in a solid panel in the place of the QR card */
+#host #addbox{background:var(--room);border-radius:26px;padding:16px;margin:0}#host .find{background:var(--room)}#host .foot{background:linear-gradient(transparent,var(--room) 14px);padding-bottom:0}.foot:has(>#songsOk[hidden]){display:none!important}
 .s-songs,.s-in{gap:14px}#addbox{align-content:stretch!important;grid-template-rows:1fr}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,32dvh,250px)}@media(max-height:500px){.s-welcome .fan{display:none}}
-.find{position:sticky;top:0;z-index:2;background:var(--room);padding:8px 0;margin:-8px 0}
+.find{position:sticky;top:0;z-index:2;background:#2a0c20e6;padding:8px 16px;margin:-8px -16px}
 .state{background:var(--card);color:var(--ink);border-radius:26px;padding:22px 20px;text-align:center;justify-items:center;gap:10px}.state .pic{width:84px;background:var(--ink)}.state p{font-weight:600}
 .link{justify-self:center;font-size:15px}
 ul{list-style:none;margin:0;padding:0;display:grid}
@@ -303,7 +306,7 @@ const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker
 const $=i=>document.getElementById(i);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
-const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;scrollTo(0,0)};
+const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;document.body.dataset.on=id;scrollTo(0,0)};
 const say=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="#'+n+'-i"/></svg>';
@@ -495,9 +498,9 @@ function endRoom(){audio.pause();send('/n',{end:1});
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
 Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg Music116/v4/58/30/6e/58306e6c-deba-df87-423b-07c0a5fca918/075596146869.jpg Features115/v4/ac/53/e6/ac53e697-0950-c70c-30eb-da54d8fad9f3/dj.zlkkztnc.jpg Music125/v4/e3/47/a0/e347a0cc-87ce-5d05-d560-176c7d48f66e/075679904119.jpg Music/v4/e1/72/17/e172179e-52b4-41ec-9e53-63ad934614d1/5053760001867_Cover.jpg Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg Music/03/c5/d4/mzi.ldvrmhxt.jpg Music122/v4/89/43/4e/89434eea-4db5-d26f-60f1-8b9dff8054a8/5690713205622_Cover.jpg Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg Music124/v4/3a/1a/38/3a1a38cc-48d1-efb2-9657-31f6844f44f7/724353767051.jpg Music/7d/c0/2e/mzi.pgtvrozl.jpg Music115/v4/86/b5/25/86b525b1-bff1-4bf6-6112-531251b3d672/dj.hthdmusj.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
-function wall(){[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/400x400bb.jpg');
+function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){wall();const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new bucket':'Create a bucket';show('land')}
+function landing(){wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new bucket':'Create a bucket';show('land')}
 $('mine').onclick=()=>{setStep(load('joined:'+room,0)?'songs':'name');view('add');$('addbox').scrollTop=0};
 // keep the main screen awake
 const awake=()=>{if(isHost&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
@@ -659,8 +662,8 @@ for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(
 
 /* ---------- boot ---------- */
 if(!room)landing();
-else{if(isHost){openOld();openHost();drawMine()}
-  else{show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
+else{if(isHost){wall(400);openOld();openHost();drawMine()}
+  else{wall(200);show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome')setStep('name')}}catch{}}connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
