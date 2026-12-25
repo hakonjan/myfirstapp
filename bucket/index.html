@@ -292,28 +292,32 @@ function put(s){save('mine:'+room,mine);send('/s/'+s.i,s);if(isHost)receive(s)}
 function jsonp(url,ms=6000){return new Promise((ok,no)=>{const cb='cb'+rid(10),sc=document.createElement('script');
   const end=(f,v)=>{clearTimeout(t);sc.remove();window[cb]=()=>{};f(v)};const t=setTimeout(()=>end(no,Error('timeout')),ms);
   window[cb]=d=>end(ok,d);sc.onerror=()=>end(no,Error('blocked'));sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(sc)})}
-async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=12&term='+encodeURIComponent(q),4000);
+async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&term='+encodeURIComponent(q),4000);
   return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId)}))}
-async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=12&output=jsonp&q='+encodeURIComponent(q));
+async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=25&output=jsonp&q='+encodeURIComponent(q));
   return(r.data||[]).filter(x=>x.preview).map(x=>({t:x.title,a:x.artist.name,y:'',p:x.preview,art:x.album.cover_big||'',s:'d',id:String(x.id)}))}
 let appleDown=0;
 async function find(q){if(Date.now()>appleDown){try{const r=await apple(q);if(r.length)return r}catch{appleDown=Date.now()+60000}}return deezer(q)}
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,600)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
-async function search(){const q=$('q').value.trim(),n=++qN;if(q.length<2){$('results').replaceChildren();return}
+// results stay while songs are added, so several can be picked from one search
+let found=[];const mineHas=s=>mine.some(m=>m.s===s.s&&m.id===s.id);
+function drawFound(){$('results').replaceChildren(...found.map(s=>{const has=mineHas(s),b=el('button',{textContent:has?'Added':'Add',disabled:has});b.onclick=()=>addSong(s,b);
+  return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
+async function search(){const q=$('q').value.trim(),n=++qN;if(q.length<2){found=[];drawFound();return}
   try{const r=await find(q);if(n!==qN)return;say('amsg',r.length?'':'No songs found. Try the artist and title together.');
-    $('results').replaceChildren(...r.map(s=>{const b=el('button',{textContent:'Add'});b.onclick=()=>addSong(s,b);
-      return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))
+    found=r;drawFound()
   }catch{if(n===qN)say('amsg','Search did not answer. Wait a moment and try again.')}}
 async function addSong(s,b){
   b.disabled=true;b.textContent='Added';
   if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null);s.y=(r?.release_date||'').slice(0,4)}
   const o={...s,i:rid(12),by:load('name','')||'Someone',pid};mine.unshift(o);put(o);
-  $('q').value='';$('results').replaceChildren();say('amsg','');drawMine()}
+  say('amsg','');drawMine()}
 function drawMine(){$('myhead').textContent=mine.length?'Your songs: '+mine.length:'No songs yet';$('hint').hidden=!mine.length;
   $('mylist').replaceChildren(...mine.map(s=>{
     const y=el('input',{value:s.y,inputMode:'numeric',maxLength:4,placeholder:'Year',ariaLabel:'Year of '+s.t});
     y.onchange=()=>{if(/^(19|20)\d\d$/.test(y.value)){s.y=y.value;put(s)}else y.value=s.y};
-    const x=el('button',{className:'x',textContent:'Remove'});x.onclick=()=>{mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine()};
+    const x=el('button',{className:'x',textContent:'Remove'});x.onclick=()=>{mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine();
+      found.forEach((f,k)=>{const b=$('results').children[k]?.querySelector('button');if(b&&!mineHas(f)){b.disabled=false;b.textContent='Add'}})};
     return el('li',{},el('div',{className:'t',style:'padding-left:8px'},el('b',{textContent:s.t}),el('span',{textContent:s.a})),y,x)}))}
 
 /* ---------- AI picks (host only) ---------- */
