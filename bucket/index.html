@@ -28,7 +28,7 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 .slot{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .adder{display:flex;flex-direction:column;gap:14px}
 .seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;border:0;margin:0}
-.seg button{flex:1;min-height:44px;padding:0;background:none;border-radius:11px;font-size:15px}.seg button[aria-pressed=true]{background:var(--paper)}
+.seg button{flex:1 1 auto;min-height:44px;padding:0;background:none;border-radius:11px;font-size:15px}.seg button[aria-pressed=true]{background:var(--paper)}
 #toQr[hidden],#toRec[hidden]{display:none}
 @media(min-width:860px){
   #host{max-width:1120px;padding-inline:40px}
@@ -44,6 +44,7 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 .disc{width:84%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0 0 8%,#ffffff2b 12%,#fff0 18% 50%,#ffffff2b 62%,#fff0 70%),repeating-radial-gradient(circle,#211a45 0 4px,#312859 5px 6px)}
 .disc.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .play{position:absolute;width:34%;aspect-ratio:1;min-height:0;border-radius:50%;padding:0;background:var(--bg);display:grid;place-items:center}
+#djnote{position:absolute;left:20px;right:20px;bottom:14px;text-align:center;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3}
 .play svg{width:42%;fill:var(--ink)}
 .bar{position:absolute;left:28px;right:28px;bottom:24px;height:8px;border-radius:4px;background:#ffffff4d;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
 .back{background:var(--paper);transform:rotateY(180deg);display:flex;flex-direction:column}
@@ -51,7 +52,7 @@ input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min
 .info{padding:14px 20px 18px;text-align:center}
 .back{container-type:inline-size}.year{font:900 19cqw/1 Unbounded,sans-serif;color:var(--pink)}
 .title{font-weight:700;font-size:21px;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}.by{font-size:14px;margin-top:6px;opacity:.75}
-.full{display:flex;gap:6px;margin-top:4px}.full a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.full{display:flex;gap:6px;margin-top:10px}.full a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .full a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .mini{position:absolute;right:14px;top:14px;width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);display:grid;place-items:center}.mini svg{width:22px;fill:var(--ink)}
 /* lists */
@@ -75,11 +76,11 @@ li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;backgr
     <section class="pane play-pane" aria-label="Player">
       <p class="warn" id="gmsg" role="status" hidden></p>
       <div class="slot"><div class="scene"><div class="card" id="card">
-        <div class="face front" id="front"><div class="disc" id="disc"></div><button class="play" id="play" aria-label="Play"></button><div class="bar"><i id="prog"></i></div></div>
+        <div class="face front" id="front"><div class="disc" id="disc"></div><button class="play" id="play" aria-label="Play"></button><a class="play" id="dj" target="_blank" rel="noopener" aria-label="Play the full song in Spotify" hidden><svg viewBox="0 0 24 24"><path d="M7 3v18l15-9z"/></svg></a><p id="djnote" hidden>Opens Spotify, which shows the title. Only the DJ looks, then turns the screen away.</p><div class="bar" id="bar"><i id="prog"></i></div></div>
         <div class="face back" id="back" inert><img id="art" alt=""><button class="mini" id="mini" aria-label="Play"></button><div class="info"><div class="year" id="year"></div><div class="title" id="title"></div><div id="artist"></div><div class="by" id="by"></div>
-          <div class="by">Play the full song in</div><div class="full"><a id="fApple" target="_blank" rel="noopener">Apple</a><a id="fSpot" target="_blank" rel="noopener">Spotify</a><a id="fYt" target="_blank" rel="noopener">YouTube</a></div></div></div>
+          <div class="full"><a id="fSpot" target="_blank" rel="noopener">Full song in Spotify</a></div></div></div>
       </div></div></div>
-      <div class="seg" id="len" role="group" aria-label="How much to play"><button data-s="10">10 s</button><button data-s="20">20 s</button><button data-s="30">30 s</button><button data-s="0">Repeat</button></div>
+      <div class="seg" id="len" role="group" aria-label="How much to play"><button data-s="10">10 s</button><button data-s="20">20 s</button><button data-s="30">30 s</button><button data-s="0">Repeat</button><button data-s="-1">Full</button></div>
       <div class="row"><button class="grow" id="show">Show</button><button class="main grow" id="next">Next song</button></div>
     </section>
     <section class="pane side" aria-label="Add songs">
@@ -186,22 +187,21 @@ async function draw(){
   const mineNow=cur;
   if(cur.s==='d')await cur.ready;
   if(mineNow!==cur)return;
-  audio.src=cur.p;start();choose();drawHost();
+  audio.src=cur.p;setLen(len);if(len>=0)start();choose();drawHost();
 }
 function flip(on){$('card').classList.toggle('shown',on);$('back').inert=!on;$('front').inert=on;$('show').textContent=on?'Hide':'Show'}
 function fill(s){if(s!==cur)return;const q=encodeURIComponent(s.a+' '+s.t);
-  $('fApple').href=s.s==='a'&&s.id?'https://music.apple.com/us/song/'+encodeURIComponent(s.id):'https://music.apple.com/us/search?term='+q;
-  $('fSpot').href='https://open.spotify.com/search/'+q;$('fYt').href='https://www.youtube.com/results?search_query='+q;
+$('fSpot').href=$('dj').href='https://open.spotify.com/search/'+encodeURIComponent(s.a+' '+s.t.replace(/\s*[([].*(remaster|version|edit|mono|stereo).*$/i,''));
   $('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent='Dropped in by '+s.names.join(' and ');
   s.art?$('art').src=s.art:$('art').removeAttribute('src')}
 function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap the record to play.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
 const sync=()=>{const on=!audio.paused&&!audio.ended;for(const b of[$('play'),$('mini')]){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Pause':'Play')}$('disc').classList.toggle('spin',on);if(on)say('gmsg','')};
 for(const e of['play','pause','ended'])audio.addEventListener(e,sync);sync();
 let len=load('len',30);
-function setLen(n){len=n;save('len',n);audio.loop=!n;for(const b of $('len').children)b.setAttribute('aria-pressed',String(+b.dataset.s===n))}
+function setLen(n){len=n;save('len',n);audio.loop=n===0;const full=n<0;if(full)audio.pause();$('play').hidden=$('mini').hidden=$('bar').hidden=full;$('dj').hidden=$('djnote').hidden=!full||!cur;if(full&&!cur)$('play').hidden=false;for(const b of $('len').children)b.setAttribute('aria-pressed',String(+b.dataset.s===n))}
 for(const b of $('len').children)b.onclick=()=>setLen(+b.dataset.s);setLen(len);
-audio.addEventListener('timeupdate',()=>{const d=audio.duration||30,end=len?Math.min(len,d):d;
-  if(len&&len<30&&audio.currentTime>=end){audio.pause();audio.currentTime=0}
+audio.addEventListener('timeupdate',()=>{const d=audio.duration||30,end=len>0?Math.min(len,d):d;
+  if(len>0&&len<30&&audio.currentTime>=end){audio.pause();audio.currentTime=0}
   $('prog').style.width=Math.min(100,audio.currentTime/end*100)+'%'});
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
 const toggle=()=>!cur?draw():audio.paused?start():audio.pause();
@@ -211,12 +211,12 @@ $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
 $('toRec').onclick=()=>view('qr');
-for(const i of['fApple','fSpot','fYt'])$(i).addEventListener('click',()=>audio.pause());
+for(const i of['fSpot','dj'])$(i).addEventListener('click',()=>audio.pause());
 let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove every song';setTimeout(()=>{armed=0;$('fresh').textContent='Empty and start a new bucket'},4000)}else{armed=0;$('fresh').textContent='Empty and start a new bucket';newRoom()}};
 function newRoom(){
   if(room&&isHost)for(const i of Object.keys(songs))clients.forEach(c=>c.publish(base()+'/s/'+i,'',{retain:true}));
   const old=clients;clients=[];setTimeout(()=>old.forEach(c=>c.end()),500);
-  room=rid(8);isHost=true;save('host',room);songs={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);
+  room=rid(8);isHost=true;save('host',room);songs={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);setLen(len);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine()}
 let cT;$('copy').onclick=async()=>{let ok=true;
   try{await navigator.clipboard.writeText(link())}catch{const t=el('textarea',{value:link()});document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
