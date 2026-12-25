@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Song bucket</title>
 <meta name="theme-color" content="#2a0c20">
-<meta name="description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
-<meta property="og:type" content="website"><meta property="og:title" content="Song bucket: guess the year of your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
+<meta name="description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess. Free, no app or account.">
+<meta property="og:type" content="website"><meta property="og:title" content="Song bucket: the guessing game with your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess. Free, no app or account.">
 <meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -71,7 +71,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 </style>
 <main id="land" hidden>
   <div class="fan" aria-hidden="true"><div class="a"><svg viewBox="7 7 50 50"><circle cx="32" cy="32" r="25" fill="#240819"/><circle cx="32" cy="32" r="20" fill="none" stroke="#5a2a4b"/><circle cx="32" cy="32" r="15" fill="none" stroke="#5a2a4b"/><circle cx="32" cy="32" r="9" fill="#fff3df"/></svg></div><div class="b"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b>1984</b></div></div>
-  <div class="say"><h1>Song bucket</h1><p>Friends drop in songs from their phones. You press play, and everyone guesses the year.</p></div>
+  <div class="say"><h1>Song bucket</h1><p>Friends drop in songs from their phones. You press play, and everyone guesses.</p></div>
   <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter code" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><button class="bare" data-about>How it works</button></div>
 </main>
 <main id="create" hidden>
@@ -107,15 +107,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #card{position:relative;width:min(100cqw,71cqh);height:min(140cqw,100cqh);container-type:inline-size;color:var(--ink)}
 .face{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card)}
 #front{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;padding:7cqw}
-#front .loud{font-size:9.500cqw;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw)}
-.disc{width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
+#front .loud{font-size:9.500cqw;text-align:center}#front .loud{grid-row:1}#front .tap{grid-row:3;font-weight:700;font-size:max(15px,4.600cqw)}
+.disc{grid-row:2;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
 #prog{transition:stroke-dashoffset .25s linear}
 #back{display:grid;grid-template-rows:minmax(0,1fr) auto}
 #pics{display:flex;min-height:0;background:var(--ink)}#pics img{flex:1;width:0;height:100%;object-fit:cover;display:block}
-.info{padding:3cqw 6cqw 5.500cqw;text-align:center}
-#year{font-size:27cqw;font-weight:900;font-stretch:112%;letter-spacing:-.05em;line-height:.95;font-variant-numeric:lining-nums}
-#title{font-size:max(17px,6cqw);font-weight:800;line-height:1.12;margin-top:1.500cqw}#artist{font-size:max(15px,4.800cqw);font-weight:600;line-height:1.200}#by{font-size:max(14px,4cqw);font-weight:600;margin-top:1.500cqw}
-#title,#artist,#by{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}#artist,#by{-webkit-line-clamp:1}
+/* same order and sizes on every card: song (the answer), artist, then the facts in one size */
+.info{padding:4.5cqw 6cqw 5.5cqw;text-align:left}
+#title{font-size:9.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+#artist{font-size:max(16px,6cqw);font-weight:700;line-height:1.2;margin-top:1.2cqw}
+#title,#artist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}#artist{-webkit-line-clamp:1}
+.facts{margin:3.2cqw 0 0;padding-top:3cqw;border-top:2px solid #24081938;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw 4cqw;font-size:max(14px,4.4cqw);line-height:1.3}
+.facts dt{font-weight:500}.facts dd{margin:0;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:lining-nums}
 #flip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:26px;z-index:1}#flip:active{transform:none}
 #gmsg{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;text-align:center}
 .dock{display:flex;gap:10px}.dock .hot{flex:1}.dock .icon{width:60px;height:60px;border-radius:18px}.dock .icon svg{width:30px;height:30px}
@@ -168,7 +171,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
             <circle id="prog" cx="100" cy="100" r="96.500" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
           <p class="tap" id="tip">Tap the card to reveal</p>
         </div>
-        <div class="face" id="back" hidden><div id="pics"></div><div class="info" aria-live="polite"><div id="year"></div><div id="title"></div><div id="artist"></div><div id="by"></div></div></div>
+        <div class="face" id="back" hidden><div id="pics"></div><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Added by</dt><dd id="by"></dd></dl></div></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><p class="msg" id="gmsg" role="status" hidden></p></div>
       <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button></div>
@@ -213,7 +216,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 </style>
 <main id="guest" hidden><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
-  <section class="ask s-welcome"><h1 id="inviteT">Join the bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses the year.</p><p class="note" id="inviteN"></p></section>
+  <section class="ask s-welcome"><h1 id="inviteT">Join the bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
   <section class="ask s-photo"><h1 id="photoT">Add a photo</h1><div class="pic big" id="preview"></div><p class="note">Your face shows up when your song is revealed. Only people in this bucket can see it.</p><p class="msg" id="pmsg" role="status" hidden></p></section>
   <section class="ask s-gone"><h1 id="goneT"></h1><p id="goneP"></p></section>
@@ -236,7 +239,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="about" aria-label="Menu">
   <h2 tabindex="-1" autofocus>How it works</h2>
-  <ol><li>Start a bucket on the phone or screen that plays the music.</li><li>Everyone scans the QR code or types the code, and adds songs.</li><li>Press play and guess the year, artist and title.</li><li>Tap the card to reveal the answer.</li></ol>
+  <ol><li>Start a bucket on the phone or screen that plays the music.</li><li>Everyone scans the QR code or types the code, and adds songs.</li><li>Press play and start guessing.</li><li>Tap the card to reveal the answer.</li></ol>
   <button id="everyone">See and remove people</button><button id="fresh">Exit and delete bucket</button>
   <h2>Privacy</h2>
   <p>No accounts and no tracking. Names, photos and songs are encrypted before they leave your phone, so only people in the bucket can read them.</p>
@@ -314,7 +317,7 @@ function receive(o){
   if(!o||typeof o.i!=='string'||o.i.length>40)return;
   if(o.pid&&blocked[o.pid])return;
   if(o.del)delete songs[o.i];
-  else songs[o.i]={i:o.i,t:str(o.t,200),a:str(o.a,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),s:o.s==='d'?'d':'a',id:str(o.id,20),by:str(o.by,24),pid:str(o.pid,20)};
+  else songs[o.i]={i:o.i,t:str(o.t,200),a:str(o.a,200),al:str(o.al,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),s:o.s==='d'?'d':'a',id:str(o.id,20),by:str(o.by,24),pid:str(o.pid,20)};
   save('songs:'+room,songs);tell();drawHost();
 }
 function receivePhoto(o){
@@ -352,7 +355,7 @@ function drawHost(){
   $('who').replaceChildren(el('div',{className:'stack'},...l.slice(0,4).map(face)),
     el('p',{},el('b',{textContent:n?plural(n):'No songs yet'}),names.length>3?names.slice(0,2).join(', ')+' and '+(names.length-2)+' more':names.join(', ').replace(/, ([^,]*)$/,' and $1')));
   $('who').insertAdjacentHTML('beforeend',icon('go'));if($('people').open)drawCrowd();
-  $('intro').hidden=l.length>0;$('who').hidden=!l.length;$('go').hidden=!n;$('ask').textContent=cur?'What year is it?':n?'Ready?':'Add some songs';$('play').hidden=!cur;
+  $('intro').hidden=l.length>0;$('who').hidden=!l.length;$('go').hidden=!n;$('ask').textContent=cur?'':n?'Ready?':'Add some songs';$('play').hidden=!cur;
   $('next').disabled=$('play').disabled=!n;
   $('go').textContent=cur?'Back to the game':'Play';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
   $('flip').disabled=!cur;$('tip').textContent=cur?'Tap the card to reveal':n?'Press play when everyone is in':'Friends join with the code';
@@ -394,7 +397,7 @@ const ring=f=>$('prog').setAttribute('stroke-dashoffset',100-100*f);
 // photos of whoever added the song, or the album cover if nobody has one
 function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean),l=p.length?p.slice(0,3):s.art?[s.art]:[];$('pics').replaceChildren(...l.map(src=>{const i=el('img',{src,alt:''});i.decode?.().catch(()=>{});return i}))}
 function fill(s){if(s!==cur)return;
-$('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent=s.names.join()==='AI'?'Picked by AI':'Dropped in by '+s.names.join(' and ');
+$('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent=s.names.join(' and ');$('album').textContent=s.al||'';$('album').hidden=$('albumL').hidden=!s.al;
   pictures(s)}
 function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap play to start the clip.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
 const sync=()=>{const on=!audio.paused&&!audio.ended,b=$('play');b.innerHTML=icon(on?'pause':'play');b.setAttribute('aria-label',on?'Pause':'Play the clip again');$('card').classList.toggle('on',on);if(on)say('gmsg','')};
@@ -466,7 +469,7 @@ function news(o){if(o.end)return gone('The host deleted this bucket','All songs 
 function drawNews(){const h=info.host||'';
   $('inviteT').textContent=info.b?'Join '+info.b:h?'Join '+h+(/s$/i.test(h)?"' bucket":"'s bucket"):'Join the bucket';
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
-  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is on. Listen, and guess the year!':(info.n?plural(info.n)+' in the bucket. ':'')+(h||'The host')+' presses play when everyone is ready.'}
+  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is playing. Listen, and start guessing!':(info.n?plural(info.n)+' in the bucket. ':'')+(h||'The host')+' presses play when everyone is ready.'}
 $('toName').onclick=()=>goStep('name');
 $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};
 $('toPhoto').onclick=()=>{const n=$('name').value.trim();if(!n){say('jmsg','Write your name first.');$('name').focus();return}save('name',n);goStep('photo')};
@@ -490,10 +493,11 @@ function put(s){save('mine:'+room,mine);send('/s/'+s.i,s);if(isHost)receive(s)}
 function jsonp(url,ms=6000){return new Promise((ok,no)=>{const cb='cb'+rid(10),sc=document.createElement('script');
   const end=(f,v)=>{clearTimeout(t);sc.remove();window[cb]=()=>{};f(v)};const t=setTimeout(()=>end(no,Error('timeout')),ms);
   window[cb]=d=>end(ok,d);sc.onerror=()=>end(no,Error('blocked'));sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(sc)})}
+const album=v=>(v||'').replace(/ - (Single|EP)$/,'');
 async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&term='+encodeURIComponent(q),4000);
-  return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId)}))}
+  return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId)}))}
 async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=25&output=jsonp&q='+encodeURIComponent(q));
-  return(r.data||[]).filter(x=>x.preview).map(x=>({t:x.title,a:x.artist.name,y:'',p:x.preview,art:x.album.cover_big||'',s:'d',id:String(x.id)}))}
+  return(r.data||[]).filter(x=>x.preview).map(x=>({t:x.title,a:x.artist.name,y:'',p:x.preview,al:album(x.album.title),art:x.album.cover_big||'',s:'d',id:String(x.id)}))}
 let appleDown=0;
 async function find(q){if(Date.now()>appleDown){try{const r=await apple(q);if(r.length)return r}catch{appleDown=Date.now()+60000}}return deezer(q)}
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,600)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
