@@ -42,7 +42,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <symbol id="play-i" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol><symbol id="pause-i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.500"/></symbol>
 <symbol id="qr-i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M20 20h-1"/></symbol><symbol id="more-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="exit-i" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.500 8.500L20 12l-3.500 3.500"/></symbol><symbol id="up-i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="go-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+<symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="people-i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.900-6.200 6.500-6.200s6.500 2.200 6.500 6.200M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.200.8 3.500 2.800 3.500 5.700"/></symbol><symbol id="help-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700v.1"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
 <symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
 </defs></svg>
 <p class="msg" id="net" role="status" hidden></p>
@@ -97,7 +97,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* ---- main screen: header, stage, controls. Rows can't overlap: only the middle one flexes, and it scrolls if it must ---- */
 #host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
 .head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}.head .loud{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-#host[data-view=record] #bucketName,#host:not([data-view=record]) #count,#host:not([data-view=qr]) #exit{display:none}
+.head .who{flex:1}.head .who b{display:block}#tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phone: the menu holds every action except play and the QR code. Closing anything is the X, where the menu button was */
+#exit,#help,#shut,#host:not([data-view=record]) :is(#count,#toQr),#host[data-view=record] .head .who,#host[data-view=add] #menuB,#host[data-view=qr][data-live] #menuB,.mid>:not(.ticket),#mine,[data-live] #go{display:none}
+#host[data-view=add] #shut,#host[data-view=qr][data-live] #shut{display:flex}
 .cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
 .side>*{display:none}#host[data-view=qr] #lobby,#host[data-view=record] #lobby,#host[data-view=add] #addbox{display:grid}
@@ -124,9 +127,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .dock{display:flex;gap:10px}.dock .hot{flex:1}.dock .icon{width:60px;height:60px;border-radius:18px}.dock .icon svg{width:30px;height:30px}
 /* lobby */
 #lobby{min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
-.mid{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.mid>:first-child{margin-top:auto}.mid>:last-child{margin-bottom:auto}
+.mid{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.mid>.ticket{margin-block:auto}
 .ticket{flex:none;align-self:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px;display:grid;gap:12px;justify-items:center;text-align:center}
-#qr{width:clamp(120px,min(66vw,100dvh - 456px),320px);aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}#qr rect{fill:none}#qr path{fill:var(--ink)}
+#qr{width:clamp(120px,min(74vw,100dvh - 336px),340px);aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}#qr rect{fill:none}#qr path{fill:var(--ink)}
 .pin{line-height:1.25}.pin p{font-size:14px;font-weight:500}.pin b{font-weight:750;font-stretch:76%;font-size:15px;overflow-wrap:anywhere}.pin strong{display:block;font-size:40px;font-weight:900;font-stretch:112%;letter-spacing:.01em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
 .ticket button{width:100%;background:#f1dcc2;color:var(--ink);min-height:48px}@media(hover:hover){.ticket button:hover{background:#e8cfb0}}
 #intro{flex:none;text-align:center;max-width:32ch;align-self:center}
@@ -135,30 +138,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* add songs and AI */
 #addbox{min-height:0;overflow-y:auto;align-content:start;padding:2px;margin:-2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;font-size:15px;padding:0 14px;border-radius:22px}
-@media(max-height:600px) and (orientation:portrait){.ticket{padding:12px 16px;gap:6px}.ticket h2{font-size:18px}#qr{width:clamp(112px,100dvh - 432px,320px)}.pin strong{font-size:34px;margin-top:0}#lobby{gap:8px}.mid{gap:8px}#who{min-height:52px;padding-block:4px}.acts{gap:8px}.acts button{min-height:48px}}
-@media(max-height:480px) and (orientation:portrait){#intro{display:none}#land p{display:none}#land #codeMsg:not([hidden]){display:block;margin:0}}
+@media(max-height:600px) and (orientation:portrait){.ticket{padding:12px 16px;gap:6px}.ticket h2{font-size:18px}#qr{width:clamp(112px,100dvh - 296px,320px)}.pin strong{font-size:34px;margin-top:0}#lobby{gap:8px}.mid{gap:8px}#who{min-height:52px;padding-block:4px}.acts{gap:8px}.acts button{min-height:48px}}
+@media(max-height:480px) and (orientation:portrait){#land p{display:none}#land #codeMsg:not([hidden]){display:block;margin:0}}
 /* laptop and TV: card and lobby side by side */
 @media(min-width:860px) and (min-height:501px){
-  #host{max-width:1140px;padding-inline:36px;padding-block:20px}.cols{grid-template-columns:1fr 1fr;gap:64px}.pane{grid-area:auto}.game,.side{display:grid!important}#toQr,#go,#toRec{display:none}#host #bucketName,#host #count{display:block!important;flex:none}#host #count{color:var(--soft);flex:1}#host #exit{display:flex!important}
+  #host{max-width:1140px;padding-inline:36px;padding-block:20px}.cols{grid-template-columns:1fr 1fr;gap:64px}.pane{grid-area:auto}.game,.side{display:grid!important}/* everything is already on screen here, so there is no menu, only help */
+  #host :is(#toQr,#go,#menuB,#tally){display:none}#host .head .who,#host #count{display:block!important;flex:none}#host #count{color:var(--soft);flex:1}#host:not([data-view=add]) :is(#exit,#help),.mid>:not(.ticket),#host #mine{display:flex}.mid>#intro{display:block}.mid>.ticket{margin-bottom:0}.mid>:last-child{margin-bottom:auto}#host[data-view=qr][data-live] #shut{display:none}
   #qr{width:min(100dvh - 450px,320px)}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;height:calc(100dvh/1.5)}#qr{width:min(100dvh/1.5 - 450px,300px)}}
 /* phone held sideways */
 @media(orientation:landscape) and (max-height:500px){
-  #host{max-width:900px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.head{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap}.head .loud{flex:1 0 100%;order:9}.cols{grid-column:1/3;grid-row:1}
+  #host{max-width:900px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}#host>.head{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}#host>.head :is(.who,#count){flex:1 0 100%;order:9}.cols{grid-column:1/3;grid-row:1}
   .game{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.dock{align-self:end;flex-wrap:wrap}.dock .hot{flex:1 0 100%;order:-1}
-  #lobby{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.acts{align-self:end}.acts .pair{grid-template-columns:1fr}.acts button{min-height:46px}
-  .mid{flex-direction:row;align-items:center;justify-content:center}.mid>:first-child,.mid>:last-child{margin:0}#qr{width:min(100dvh - 200px,240px)}.pin strong{font-size:30px}#who{flex:0 1 auto}#who p,#who>svg{display:none}
+  #lobby{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.acts{align-self:end}.acts button{min-height:46px}
+  .mid{flex-direction:row;align-items:center;justify-content:center}.mid>.ticket{margin:0}#qr{width:min(100dvh - 200px,240px)}.pin strong{font-size:30px}
   #addbox{margin-right:225px}
 }
 </style>
 <main id="host" data-view="qr" hidden>
   <header class="head">
-    <button class="icon" id="toRec" aria-label="Done"><svg class="i"><use href="#back-i"/></svg></button>
-    <b class="loud" id="bucketName"></b><b class="loud" id="count" aria-live="polite"></b>
+    <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div><b class="loud" id="count" aria-live="polite"></b>
     <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
-    <button id="exit"><svg class="i"><use href="#exit-i"/></svg>Exit</button>
-    <button class="icon" data-about aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button>
+    <button id="exit"><svg class="i"><use href="#exit-i"/></svg>Exit</button><button id="help">Help</button>
+    <button class="icon" id="menuB" aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button><button class="icon" id="shut" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
   </header>
   <div class="cols">
     <section class="pane game" aria-label="Player">
@@ -208,11 +211,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 ul{list-style:none;margin:0;padding:0;display:grid}
 li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--lift)}li:last-child{border:0}
 li img{width:54px;height:54px;border-radius:10px;background:var(--lift);flex:none}.t{flex:1;line-height:1.250}.t b,.t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.t b{font-weight:700}.t span{font-size:15px;color:var(--soft)}
-li .icon.yes{background:var(--cream);color:var(--ink)}li input{width:78px;flex:none;min-height:46px;padding:0;text-align:center;font-variant-numeric:tabular-nums}
+li .icon.yes{background:var(--cream);color:var(--ink)}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .finding .rest{display:none!important}.rest{gap:12px}
 dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
-dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px;background:var(--line)}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:var(--ink);font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}#crowd li{border-color:var(--line)}#crowd li .pic{width:48px;background:var(--line)}#crowd li .icon{background:var(--line)}
+dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px;background:var(--line)}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:var(--ink);font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
+#menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
+.sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr;gap:12px}
+#menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}#menu .head{background:var(--room);min-height:48px}
+.sheet>:not(.head){display:none}[data-page=list] .p-list,[data-page=people] .p-people,[data-page=help] .p-help{display:block}
+.p-help{padding-top:8px}.p-help ol+h2{margin-top:26px}
+.p-list button{width:100%;min-height:64px;justify-content:flex-start;gap:14px;background:none;border-radius:0;padding:0 4px;font-size:19px;text-align:left;border-bottom:1px solid var(--lift)}.p-list span{flex:1;text-align:right;color:var(--soft);font-weight:600}.p-list span+svg{color:var(--soft);width:20px}.p-list #mExit{margin-top:28px;border:0;color:#ff8f78}
+@media(hover:hover){.p-list button:hover{background:var(--lift)}}
+#crowd li .pic{width:48px}#crowd li button{min-height:44px;font-size:15px;padding:0 14px}
+@media(orientation:landscape) and (max-height:500px){.sheet{padding-inline:max(16px,env(safe-area-inset-left),50vw - 434px)}.p-list button{min-height:52px}.p-list #mExit{margin-top:8px}}
+@media(min-width:860px) and (min-height:501px){#menu{margin:auto;height:fit-content;max-height:calc(100dvh - 32px);max-width:520px;border-radius:26px;background:var(--lift)}.sheet{min-height:0;padding:20px 24px 26px}#menu .head{background:var(--lift)}#menu .icon,#crowd li button{background:var(--line)}#crowd li{border-color:var(--line)}#crowd li .pic{background:var(--line)}}
+
 </style>
 <main id="guest" hidden><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
@@ -235,18 +249,17 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-in"><button class="hot" id="more"><svg class="i"><use href="#plus-i"/></svg>Add more songs</button></div>
   <div class="foot s-gone"><button class="hot" id="own">Create your own bucket</button></div>
 </div></main>
-<dialog id="people" aria-label="People in the bucket"><h2 tabindex="-1" autofocus id="crowdT"></h2><ul id="crowd"></ul><button class="hot" data-close>Done</button></dialog>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
-<dialog id="about" aria-label="Menu">
-  <h2 tabindex="-1" autofocus>How it works</h2>
-  <ol><li>Start a bucket on the phone or screen that plays the music.</li><li>Everyone scans the QR code or types the code, and adds songs.</li><li>Press play and start guessing.</li><li>Tap the card to reveal the answer.</li></ol>
-  <button id="everyone">See and remove people</button><button id="fresh">Exit and delete bucket</button>
+<dialog id="menu" aria-labelledby="menuT"><div class="sheet">
+  <header class="head"><button class="icon" id="menuBack" aria-label="Back to menu"><svg class="i"><use href="#back-i"/></svg></button><h2 class="loud" id="menuT" tabindex="-1" autofocus></h2><button class="icon" id="menuX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button></header>
+  <nav class="p-list"><button id="mAdd"><svg class="i"><use href="#plus-i"/></svg>Add songs</button><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button id="mHelp"><svg class="i"><use href="#help-i"/></svg>Help and privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete bucket</button></nav>
+  <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR code or the code under it.</p><ul id="crowd"></ul></div>
+  <div class="p-help"><h2>How it works</h2><ol><li>Create a bucket on the phone or screen that plays the music.</li><li>Friends scan the QR code or type the code, and add songs.</li><li>Press play and start guessing.</li><li>Tap the card to reveal the answer.</li></ol>
   <h2>Privacy</h2>
-  <p>No accounts and no tracking. Names, photos and songs are encrypted before they leave your phone, so only people in the bucket can read them.</p>
-  <p>They travel through two public relays, HiveMQ and EMQX, which may keep the encrypted copy until the host deletes the bucket. You can remove your photo at any time.</p>
-  <p>Song searches go to Apple and Deezer, who also provide the 30-second previews. AI requests go to Pollinations, a free service, and years are checked with MusicBrainz.</p>
-  <button class="hot" id="aboutX">Close</button>
-</dialog>
+  <p>No accounts and no tracking. Names, photos and songs are encrypted, so only people in the bucket can read them. You can remove your photo at any time.</p>
+  <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the bucket.</p>
+  <p>Song searches go to Apple and Deezer, who provide the clips. AI requests go to Pollinations, and MusicBrainz is used to check years.</p></div>
+</div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
@@ -336,8 +349,8 @@ function crowd(){const g=new Map;for(const[p,name]of Object.entries(people))g.se
   for(const s of Object.values(songs)){const k=s.pid||s.by,e=g.get(k)||{p:s.pid,c:0};e.name=s.by;e.c++;g.set(k,e)}
   return[...g.values()].sort((x,y)=>!!photos[y.p]-!!photos[x.p])}
 const face=e=>{const f=el('div',{className:'pic'});photos[e.p]?f.append(el('img',{src:photos[e.p],alt:''})):f.innerHTML=e.name==='AI'?icon('spark'):PERSON;return f};
-function drawCrowd(){const l=crowd();$('crowdT').textContent=l.length?'In the bucket':'Nobody here yet';
-  $('crowd').replaceChildren(...l.map(e=>{const name=e.name==='AI'?'AI picks':e.name,x=el('button',{className:'icon',innerHTML:icon('x')});x.setAttribute('aria-label','Remove '+name);
+function drawCrowd(){const l=crowd();$('nobody').hidden=l.length>0;
+  $('crowd').replaceChildren(...l.map(e=>{const name=e.name==='AI'?'AI picks':e.name,x=el('button',{textContent:'Remove',ariaLabel:'Remove '+name});
     x.onclick=async()=>{if(await sure('Remove '+name+'?',e.c?(e.c===1?'The song':'All '+e.c+' songs')+' from '+name+' will leave the bucket.':name+' has not added any songs yet.','Remove','Cancel'))remove(e)};
     return el('li',{},face(e),el('div',{className:'t'},el('b',{textContent:name}),el('span',{textContent:e.c?plural(e.c):'No songs yet'})),x)}))}
 function remove(e){for(const s of Object.values(songs))if(e.p?s.pid===e.p:!s.pid&&s.by===e.name){delete songs[s.i];wipe('/s/'+s.i)}
@@ -347,23 +360,27 @@ function remove(e){for(const s of Object.values(songs))if(e.p?s.pid===e.p:!s.pid
 const wipe=t=>R&&clients.forEach(c=>c.publish(R.topic+t,'',{retain:true}));
 let answer;function sure(title,text,yes,no){$('sureT').textContent=title;$('sureP').textContent=text;$('sureY').textContent=yes;$('sureN').textContent=no;$('sure').showModal();return new Promise(ok=>answer=ok)}
 $('sureY').onclick=()=>{answer(true);answer=null;$('sure').close()};$('sureN').onclick=()=>$('sure').close();$('sure').onclose=()=>{answer?.(false);answer=null};
-$('who').onclick=$('everyone').onclick=()=>{$('about').close();drawCrowd();$('people').showModal()};
+// one panel with three pages. The back arrow shows only when the page was opened from the menu
+function panel(page,from){const m=$('menu');m.dataset.page=page;$('menuBack').hidden=!from;$('menuT').textContent=page==='people'?'People':page==='help'?'Help and privacy':$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();m.scrollTop=0;$('menuT').focus({preventScroll:true})}
+$('who').onclick=()=>panel('people');$('menuB').onclick=$('menuBack').onclick=()=>panel('list');$('mPeople').onclick=()=>panel('people',1);$('mHelp').onclick=()=>panel('help',1);$('help').onclick=()=>panel('help');$('menuX').onclick=()=>$('menu').close();
+$('mAdd').onclick=()=>{$('menu').close();$('mine').click()};$('mExit').onclick=()=>$('exit').click();
 function drawHost(){
   const n=deck().length,r=remaining().length;
   $('bucketName').textContent=load('bname:'+room,'')||'Song bucket';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
   const l=crowd(),names=l.map(e=>e.name==='AI'?'AI picks':e.name);
   $('who').replaceChildren(el('div',{className:'stack'},...l.slice(0,4).map(face)),
     el('p',{},el('b',{textContent:n?plural(n):'No songs yet'}),names.length>3?names.slice(0,2).join(', ')+' and '+(names.length-2)+' more':names.join(', ').replace(/, ([^,]*)$/,' and $1')));
-  $('who').insertAdjacentHTML('beforeend',icon('go'));if($('people').open)drawCrowd();
-  $('intro').hidden=l.length>0;$('who').hidden=!l.length;$('go').hidden=!n;$('ask').textContent=cur?'':n?'Ready?':'Add some songs';$('play').hidden=!cur;
+  $('who').insertAdjacentHTML('beforeend',icon('go'));if($('menu').open)drawCrowd();
+  const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('tally').textContent=!l.length?'Waiting for friends':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);
+  $('intro').hidden=l.length>0;$('who').hidden=!l.length;$('go').disabled=!n;$('ask').textContent=cur?'':n?'Ready?':'Add some songs';$('play').hidden=!cur;
   $('next').disabled=$('play').disabled=!n;
-  $('go').textContent=cur?'Back to the game':'Play';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
+  $('go').textContent=!n?'Waiting for songs':r===n?'Play':r?'Keep playing':'Play all again';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
   $('flip').disabled=!cur;$('tip').textContent=cur?'Tap the card to reveal':n?'Press play when everyone is in':'Friends join with the code';
 }
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
-function view(v){$('host').dataset.view=v;$('toQr').hidden=v!=='record';$('toRec').hidden=v!=='add'}
-function openHost(){show('host');$('fresh').hidden=$('everyone').hidden=false;$('addbox').append($('add'));
+const view=v=>$('host').dataset.view=v,home=()=>view(cur?'record':'qr');
+function openHost(){show('host');$('addbox').append($('add'));
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const c=pinOf();$('pin').textContent=c.slice(0,3)+' '+c.slice(3);$('site').textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
 async function freshClip(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview)}return s}
@@ -410,7 +427,7 @@ $('flip').onclick=()=>flip(!shown);
 $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
-$('toRec').onclick=()=>view('qr');
+$('shut').onclick=()=>{$('q').value='';qN++;found=[];drawFound();say('amsg','');home()};
 const nameOf=c=>load('bname:'+c,'')||'your bucket';
 $('begin').onclick=()=>{history.pushState({st:'create'},'');creating()};
 const digits=()=>$('code').value.replace(/\D/g,'').slice(0,6);let knocking=false;
@@ -431,8 +448,8 @@ $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixi
 // a bucket this device already hosts
 function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});mine=load('mine:'+room,[]);cur=upcoming=null}
 $('resume').onclick=()=>{openOld();openHost();drawMine();connect()};
-$('fresh').onclick=$('exit').onclick=async()=>{$('about').close();const n=deck().length;
-  if(await sure('Exit and delete this bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete bucket','Stay'))endRoom()};
+$('exit').onclick=async()=>{const n=deck().length;
+  if(await sure('Exit and delete this bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
   room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];audio.pause();$('title').textContent='';side(false);ring(0);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine()}
@@ -441,7 +458,7 @@ function endRoom(){audio.pause();send('/n',{end:1});
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);clearTimeout(stT);say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
   landing()}
-function landing(){const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new bucket':'Create a bucket';$('fresh').hidden=$('everyone').hidden=true;show('land')}
+function landing(){const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new bucket':'Create a bucket';show('land')}
 $('mine').onclick=()=>{setStep(load('joined:'+room,0)?'songs':'name');view('add');$('addbox').scrollTop=0};
 // keep the main screen awake
 const awake=()=>{if(isHost&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
@@ -479,7 +496,7 @@ function joined(){const n=load('name',''),again=load('joined:'+room,0);save('joi
   goStep(again&&!isHost&&load('done:'+room,0)?'in':'songs')}
 $('photoOk').onclick=joined;
 $('noPhoto').onclick=()=>{if(photo){photo='';save('photo','');drawMe()}else joined()};
-$('songsOk').onclick=()=>{if(isHost){setStep('songs');$('q').value='';qN++;found=[];drawFound();view(cur?'record':'qr')}else{save('done:'+room,1);goStep('in')}};
+$('songsOk').onclick=()=>{if(isHost)$('shut').click();else{save('done:'+room,1);goStep('in')}};
 $('more').onclick=()=>goStep('songs');$('edit').onclick=()=>goStep('name');$('own').onclick=()=>{location.href=location.pathname};
 $('take').onclick=()=>$('cam').click();$('upload').onclick=()=>$('file').click();
 if(matchMedia('(pointer:fine)').matches){$('take').hidden=true;$('photoBtns').style.gridTemplateColumns='1fr';$('upload').className='hot'}else $('take').className='hot';
@@ -515,13 +532,11 @@ async function addSong(s){
   const o={...s,i:rid(12),by:load('name','')||'Someone',pid};mine.unshift(o);put(o);say('amsg','');drawMine();
   if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null);o.y=(r?.release_date||'').slice(0,4);if(mine.includes(o)){put(o);drawMine()}}}
 function drop(s){mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine()}
-function drawMine(){const n=mine.length;$('songsOk').textContent=n?'Done, '+plural(n)+' added':isHost?'Back':'Skip for now';$('songsOk').classList.toggle('quiet',!n);$('songsT').textContent=n?'Add more songs':'Add your songs';$('myhead').textContent=n?'Your songs':'';$('myhead').hidden=!n;
-  $('hint').textContent=n?'Check the years: remasters often show a later one. Tap a year to fix it.':step==='in'?'You have not added any songs yet.':'Pick songs your friends will know, or fight about. Add as many as you like.';
+function drawMine(){const n=mine.length;$('songsOk').textContent=n?'Done, '+plural(n)+' added':'Skip for now';$('songsOk').classList.toggle('quiet',!n);$('songsOk').hidden=isHost&&!n;$('songsT').textContent=n?'Add more songs':'Add your songs';$('myhead').textContent=n?'Your songs':'';$('myhead').hidden=!n;
+  $('hint').hidden=n>0;$('hint').textContent=step==='in'?'You have not added any songs yet.':'Pick songs your friends will know, or fight about. Add as many as you like.';
   $('mylist').replaceChildren(...mine.map(s=>{
-    const y=el('input',{value:s.y,inputMode:'numeric',maxLength:4,placeholder:'Year',ariaLabel:'Year of '+s.t});
-    y.onchange=()=>{if(/^(19|20)\d\d$/.test(y.value)){s.y=y.value;put(s)}else y.value=s.y};
     const x=el('button',{className:'icon',innerHTML:icon('x')});x.setAttribute('aria-label','Remove '+s.t);x.onclick=()=>drop(s);
-    return el('li',{},el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a})),y,x)}))}
+    return el('li',{},el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)}))}
 
 /* ---------- filling a new bucket with AI (host only) ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),flat=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^\p{L}\p{N}]/gu,'');
@@ -600,12 +615,10 @@ async function request(q){
   finally{if(id===ask){busyMix=false;drawMix();$('tracks').scrollTop=0}}}
 $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));if(room){mix={asks:[],songs:[],no:[]};before=null;say('aimsg','')}};
 
-for(const b of document.querySelectorAll('[data-about]'))b.onclick=()=>$('about').showModal();
-$('aboutX').onclick=()=>$('about').close();for(const d of['about','people','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
-for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+for(const b of document.querySelectorAll('[data-about]'))b.onclick=()=>panel('help');
+for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
 /* ---------- boot ---------- */
-$('fresh').hidden=$('everyone').hidden=true;
 if(!room)landing();
 else{if(isHost){openOld();openHost();drawMine()}
   else{show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
