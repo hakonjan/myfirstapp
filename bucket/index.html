@@ -44,9 +44,11 @@ li button.x{background:none;color:var(--ink);padding:0 10px}
 li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;background:var(--soft);border-radius:12px}
 .qr{background:#fff;border-radius:24px;padding:18px;width:min(100%,280px);margin:auto}.qr svg{display:block;width:100%;height:auto}
 .note{font-size:15px}.warn{background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px}
+#net{position:sticky;top:0;z-index:5;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;text-align:center}
 .mid{margin:auto 0;display:grid;gap:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<p class="warn" id="net" role="status" hidden></p>
 <main id="home" hidden><div class="mid">
   <h1>Song bucket</h1><p>Everyone drops in songs from their phone. This phone plays them at random.</p>
   <button class="main" id="create">Start a bucket</button></div></main>
@@ -100,6 +102,7 @@ const base=()=>'songbucket-v1/'+room;
 const send=(t,o)=>clients.forEach(c=>c.publish(base()+t,JSON.stringify(o),{retain:true,qos:1}));
 
 function connect(){
+  setTimeout(status,0);
   clients.forEach(c=>c.end(true));
   clients=BROKERS.map(u=>{
     const c=mqtt.connect(u,{clientId:'sb'+rid(12),reconnectPeriod:3000,connectTimeout:8000});
@@ -113,7 +116,7 @@ function connect(){
       else if(isHost)receive(o)});
     return c});
 }
-let stT;function status(){clearTimeout(stT);if(online())say('amsg','');else stT=setTimeout(()=>{if(!online())say('amsg','Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
+let stT;function status(){clearTimeout(stT);if(online())say('net','');else stT=setTimeout(()=>{if(!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
 
 /* ---------- host ---------- */
 let songs={},played=[],cur=null,upcoming=null;
