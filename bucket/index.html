@@ -326,7 +326,7 @@ $('aiNum').oninput=()=>$('ain').textContent=$('aiNum').value;
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),flat=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^\p{L}\p{N}]/gu,'');
 async function askAI(q,n){
   const have=deck().slice(-40).map(s=>s.t).join('; ');
-  const p='Pick '+n+' real, well-known songs for a music guessing game. Theme: "'+q+'". Every song must fit the theme. Vary the artists: at most 2 songs each. Use the year the song was FIRST released, never a remaster or compilation year.'+(have?' Do not pick any of these: '+have+'.':'')+' Reply with only the songs, one per line, exactly like this: Artist | Title | Year';
+  const p='Pick '+n+' real, well-known songs for a music guessing game. Theme: "'+q+'". Every song must fit the theme. Use as many different artists as possible, never more than 2 songs by the same artist. Use the year the song was FIRST released, never a remaster or compilation year.'+(have?' Do not pick any of these: '+have+'.':'')+' Reply with only the songs, one per line, exactly like this: Artist | Title | Year';
   for(let i=0;i<3;i++){
     const c=new AbortController,t=setTimeout(()=>c.abort(),60000);let x='',ok=false;
     try{const a=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+'?seed='+Math.floor(Math.random()*1e6),{signal:c.signal});x=await a.text();ok=a.ok}catch{}finally{clearTimeout(t)}
@@ -335,21 +335,34 @@ async function askAI(q,n){
     say('aimsg','AI is choosing songs…');
   }
   throw Error('ai')}
-// find a playable clip for a song the AI named
-async function clip(w){
-  const fits=x=>{const A=flat(x.a),B=flat(w.a),T=flat(clean(x.t)),W=flat(clean(w.t));return A&&B&&(A.includes(B)||B.includes(A))&&T&&W&&(T.startsWith(W)||W.startsWith(T))};
-  const bad=x=>/karaoke|tribute|live|remix|cover|instrumental|acoustic|demo/i.test(x.t)&&!/live|remix|acoustic/i.test(w.t);
-  const best=l=>{const f=l.filter(fits);return f.find(x=>!bad(x))};
-  let h;try{h=best(await deezer(w.a+' '+w.t))}catch{}
-  if(!h&&Date.now()>appleDown)try{h=best(await apple(w.a+' '+w.t))}catch{appleDown=Date.now()+60000}
-  return h&&{...h,t:clean(h.t),y:w.y}}
+const fitsSong=(x,w)=>{const A=flat(x.a),B=flat(w.a),T=flat(clean(x.t)),W=flat(clean(w.t));return A&&B&&(A.includes(B)||B.includes(A))&&T&&W&&(T.startsWith(W)||W.startsWith(T))};
+const altered=(x,w)=>/karaoke|tribute|live|remix|cover|instrumental|acoustic|demo/i.test(x.t)&&!/live|remix|acoustic/i.test(w.t);
+// the AI's years are often wrong, so look up the first release: Apple's catalogue, else MusicBrainz (one request a second)
+let mbLine=Promise.resolve();
+const mbYear=w=>{const p=mbLine.then(async()=>{const c=new AbortController,t=setTimeout(()=>c.abort(),8000);
+  try{const q='recording:"'+clean(w.t).replace(/"/g,'')+'" AND artist:"'+w.a.replace(/"/g,'')+'"',a=await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=50&query='+encodeURIComponent(q),{signal:c.signal}),d=await a.json();
+    const y=d.recordings.filter(x=>fitsSong({a:(x['artist-credit']||[]).map(v=>v.name).join(' '),t:x.title},w)).map(x=>(x['first-release-date']||'').slice(0,4)).filter(v=>/^(19|20)\d\d$/.test(v)).sort();return y[0]||''}
+  catch{return''}finally{clearTimeout(t);await wait(1050)}});mbLine=p.catch(()=>{});return p};
+async function appleHits(w){if(Date.now()<appleDown)return null;try{return(await apple(w.a+' '+w.t)).filter(x=>fitsSong(x,w)&&!altered(x,w))}catch{appleDown=Date.now()+60000;return null}}
+// find a playable clip and the real year for a song the AI named
+async function clip(w,range){
+  let d;try{d=(await deezer(w.a+' '+w.t)).find(x=>fitsSong(x,w)&&!altered(x,w))}catch{}
+  const l=await appleHits(w),h=d||l?.[0];if(!h)return;
+  const y=l?.map(x=>x.y).filter(Boolean).sort()[0]||await mbYear(w)||w.y;
+  if(range&&(+y<range[0]||+y>range[1]))return;
+  return{...h,t:clean(h.t),y}}
+// "80s", "1990s", "2000s" in the request means only songs from that decade
+function decade(q){const m=[...q.matchAll(/(?:^|\D)((?:19|20)?\d0)['’]?s\b/gi)].map(v=>{const n=+v[1];return n>=1900?n:n>=30?1900+n:2000+n});return m.length?[Math.min(...m),Math.max(...m)+9]:null}
 let picking=false;$('aibox').onsubmit=async e=>{e.preventDefault();if(picking)return;
   const q=$('aiq').value.trim(),n=+$('aiNum').value;if(!q){say('aimsg','Write what kind of music you want.');$('aiq').focus();return}
   picking=true;$('aiGo').disabled=true;$('aiq').blur();say('aimsg','AI is choosing songs…');const code=room;
-  try{const list=await askAI(q,Math.ceil(n*1.35)+2),seen=new Set(deck().map(s=>s.k));let got=0,at=0;
-    const worker=async()=>{while(got<n&&at<list.length){const f=await clip(list[at++]);if(room!==code)return;
-      if(f&&got<n&&!seen.has(key(f))){seen.add(key(f));got++;receive({...f,i:rid(12),by:'AI',pid:''});say('aimsg','Finding songs: '+got+' of '+n)}}};
-    await Promise.all([1,2,3].map(worker));if(room!==code)return;
+  try{const range=decade(q),raw=await askAI(q,Math.min(75,Math.ceil(n*1.6)+4)),seen=new Set(deck().map(s=>s.k)),per={};let got=0;
+    // at most two songs per artist first; the rest only if there are too few
+    const first=[],spare=[];for(const w of raw){const a=flat(w.a);per[a]=(per[a]||0)+1;(per[a]<3?first:spare).push(w)}
+    const run=async list=>{let at=0,busy=0;const worker=async()=>{while(got+busy<n&&at<list.length){const w=list[at++];busy++;let f;try{f=await clip(w,range)}finally{busy--}if(room!==code)return;
+      if(f&&got<n&&!seen.has(key(f))){seen.add(key(f));got++;receive({...f,i:rid(12),by:'AI',pid:''})}say('aimsg','Finding songs and checking years: '+got+' of '+n)}};
+      while(got<n&&at<list.length&&room===code)await Promise.all([1,2,3,4].map(worker))};
+    await run(first);if(got<n)await run(spare);if(room!==code)return;
     if(got>=n){say('aimsg','');view(cur?'record':'qr')}
     else say('aimsg',got?'Added '+got+' of '+n+'. Tap Add songs again for more.':'None of the songs had a clip. Try other words.')}
   catch{say('aimsg','The free AI did not answer. Wait a minute and try again.')}
