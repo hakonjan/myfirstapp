@@ -348,7 +348,7 @@ async function appleHits(w){if(Date.now()<appleDown)return null;try{return(await
 async function clip(w,range){
   let d;try{d=(await deezer(w.a+' '+w.t)).find(x=>fitsSong(x,w)&&!altered(x,w))}catch{}
   const l=await appleHits(w),h=d||l?.[0];if(!h)return;
-  const y=l?.map(x=>x.y).filter(Boolean).sort()[0]||await mbYear(w)||w.y;
+  const ys=(l||[]).map(x=>x.y).filter(Boolean).sort(),y=ys.includes(w.y)?w.y:ys[0]||await mbYear(w)||w.y; // both agree, else the earliest listed
   if(range&&(+y<range[0]||+y>range[1]))return;
   return{...h,t:clean(h.t),y}}
 // "80s", "1990s", "2000s" in the request means only songs from that decade
