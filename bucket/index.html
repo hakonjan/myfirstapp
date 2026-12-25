@@ -517,7 +517,7 @@ async function askAI(n,id){
   }
   throw Error('ai')}
 const fitsSong=(x,w)=>{const A=flat(x.a),B=flat(w.a),T=flat(clean(x.t)),W=flat(clean(w.t));return A&&B&&(A.includes(B)||B.includes(A))&&T&&W&&(T.startsWith(W)||W.startsWith(T))};
-const altered=(x,w)=>/karaoke|tribute|live|remix|cover|instrumental|acoustic|demo/i.test(x.t)&&!/live|remix|acoustic/i.test(w.t);
+const altered=(x,w)=>/karaoke|tribute|\blive\b|remix|\bmix\b|rework|re-?recorded|anniversary|cover|instrumental|acoustic|\bdemo\b/i.test(x.t)&&!/live|mix|acoustic/i.test(w.t);
 // the AI's years are often wrong, so look up the first release: Apple's catalogue, else MusicBrainz (one request a second)
 let mbLine=Promise.resolve();
 const mbYear=w=>{const p=mbLine.then(async()=>{const c=new AbortController,t=setTimeout(()=>c.abort(),8000);
@@ -529,7 +529,8 @@ async function appleHits(w){if(Date.now()<appleDown)return null;try{return(await
 async function clip(w,range){
   let d;try{d=(await deezer(w.a+' '+w.t)).find(x=>fitsSong(x,w)&&!altered(x,w))}catch{}
   const l=await appleHits(w),h=d||l?.[0];if(!h)return;
-  const ys=(l||[]).map(x=>x.y).filter(Boolean).sort(),y=ys.includes(w.y)?w.y:ys[0]||await mbYear(w)||w.y; // both agree, else the earliest listed
+  // years: the AI's when Apple also lists it, or Apple's earliest when that is older; otherwise MusicBrainz decides
+  const ys=(l||[]).map(x=>x.y).filter(Boolean).sort(),y=ys.includes(w.y)?w.y:ys[0]&&ys[0]<w.y?ys[0]:await mbYear(w)||ys[0]||w.y;
   if(range&&(+y<range[0]||+y>range[1]))return;
   return{...h,t:clean(h.t),y}}
 // "80s", "1990s", "2000s" in the request means only songs from that decade
@@ -554,13 +555,16 @@ $('aiForm').onsubmit=e=>{e.preventDefault();const q=$('aiq').value.trim();if(bus
 async function request(q){
   const id=++ask,old=structuredClone(mix),n=size;busyMix=true;mix.asks.push(q);$('aiq').value='';$('aiq').blur();drawMix();say('aimsg','AI is choosing songs…');
   try{const range=[...mix.asks].reverse().map(decade).find(Boolean)||null,had=new Set(old.songs.map(key)),no=new Set(mix.no.map(key));
-    const raw=await askAI(Math.min(75,Math.ceil(n*1.5)+4),id),seen=new Set,per={},first=[],spare=[];
-    for(const w of raw){const k=key(w),a=flat(w.a);if(seen.has(k)||no.has(k))continue;seen.add(k);per[a]=(per[a]||0)+1;(per[a]<3?first:spare).push(w)}
-    const got=[],keys=new Set,list=[...first,...spare];let at=0,busy=0;
-    const worker=async()=>{while(got.length+busy<n&&at<list.length&&id===ask){const i=at++,w=list[i];busy++;let f;try{f=known.get(key(w))||await clip(w,range)}catch{}finally{busy--}
-      if(f&&range&&(+f.y<range[0]||+f.y>range[1]))f=null;
-      if(f&&got.length<n&&!keys.has(key(f))&&!no.has(key(f))){keys.add(key(f));known.set(key(w),f);known.set(key(f),f);got.push([i,f])}say('aimsg','Finding the songs: '+got.length+' of '+n)}};
-    while(got.length<n&&at<list.length&&id===ask)await Promise.all([1,2,3,4].map(worker));
+    let got=[];const keys=new Set;
+    const search=async raw=>{const seen=new Set,per={},first=[],spare=[];
+      for(const w of raw){const k=key(w),a=flat(w.a);if(seen.has(k)||no.has(k))continue;seen.add(k);per[a]=(per[a]||0)+1;(per[a]<3?first:spare).push(w)}
+      const list=[...first,...spare];let at=0,busy=0;
+      const worker=async()=>{while(got.length+busy<n&&at<list.length&&id===ask){if(!got.length&&at>=12)return;const i=at++,w=list[i];busy++;let f;try{f=known.get(key(w))||await clip(w,range)}catch{}finally{busy--}
+        if(f&&range&&(+f.y<range[0]||+f.y>range[1]))f=null;
+        if(f&&got.length<n&&!keys.has(key(f))&&!no.has(key(f))){keys.add(key(f));known.set(key(w),f);known.set(key(f),f);got.push([i,f])}say('aimsg','Finding the songs: '+got.length+' of '+n)}};
+      while(got.length<n&&at<list.length&&id===ask&&(got.length||at<12))await Promise.all([1,2,3,4].map(worker))};
+    for(let go=0;go<2&&!got.length&&id===ask;go++){const raw=await askAI(Math.min(75,Math.ceil(n*1.5)+4),id);await search(raw);
+      if(!got.length&&id===ask)await search(raw.map(w=>({a:w.t,t:w.a,y:w.y})))}
     if(id!==ask)return;if(!got.length)throw Error('none');
     before=old.songs.length?old:null;mix.songs=got.map(([i,f])=>({...f,i,fresh:old.songs.length>0&&!had.has(key(f))})).sort((x,y)=>y.fresh-x.fresh||x.i-y.i);
     say('aimsg',got.length<n?'Found '+got.length+' of '+n+'. Ask for more if you like.':'')}
