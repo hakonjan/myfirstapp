@@ -334,7 +334,7 @@ async function connect(){
       else if(isHost)t.includes('/p/')?receivePhoto(o):receive(o)}).catch(()=>{})});
     return c});
 }
-let stT;function status(){clearTimeout(stT);if(online())say('net','');else stT=setTimeout(()=>{if(!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
+let stT;function status(){clearTimeout(stT);if(!room)return;if(online())say('net','');else stT=setTimeout(()=>{if(room&&!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
 
 /* ---------- host ---------- */
 let songs={},photos={},people={},blocked={},played=[],cur=null,upcoming=null;
