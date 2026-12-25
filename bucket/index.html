@@ -14,7 +14,7 @@
 :root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--card:#ff6a4d;--gap:12px;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--room);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--room);color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body{margin:0;background:var(--room);color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;overflow-x:clip}
 ::selection{background:var(--card);color:var(--ink)}
 h1,h2,p{margin:0}h1,h2,.loud{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}h1{font-size:28px}h2{font-size:20px}
 svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -41,29 +41,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play-i" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol><symbol id="pause-i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.500"/></symbol>
 <symbol id="qr-i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M20 20h-1"/></symbol><symbol id="more-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-<symbol id="go-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="exit-i" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.500 8.500L20 12l-3.500 3.500"/></symbol><symbol id="go-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
 <symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
 </defs></svg>
 <p class="msg" id="net" role="status" hidden></p>
 <style>
 /* ---- first screen ---- */
-#land{overflow:hidden;height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:20px;text-align:center}
+#land{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:20px;text-align:center}
 .fan{position:relative;align-self:center;height:min(100%,360px);min-height:0;container-type:size}.fan div{position:absolute;top:4%;height:88cqh;aspect-ratio:5/7;left:50%;border-radius:7cqh;color:var(--ink);overflow:hidden}
 .fan .a{background:#7fd6a8;transform:translateX(-88%) rotate(-9deg);display:grid;place-items:center}.fan .a svg{width:82%}.fan .b{background:#ff6a4d;transform:translateX(-14%) rotate(7deg);display:grid;grid-template-rows:1fr auto}.fan .b span{background:var(--cream);display:grid;place-items:center}.fan .b svg{width:56%;fill:var(--ink)}.fan .b b{font-size:20cqh;font-weight:900;font-stretch:112%;letter-spacing:-.05em;line-height:1;padding:4cqh 0 6cqh}
 #land h1{font-size:clamp(34px,min(12vw,8dvh),56px);line-height:.98}#land p{margin-top:12px;font-size:18px}#land .end{display:grid;gap:6px}@media(max-height:480px) and (orientation:portrait){.fan{display:none}}
-@media(min-width:860px) and (min-height:501px){#land{max-width:1000px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:64px;text-align:left}.fan{grid-row:1/5;height:min(60dvh,460px)}#land .say{grid-row:2;grid-column:2}#land .end{grid-row:3;grid-column:2;justify-items:start}#land .hot{min-width:300px}#land .bare{padding:0}}
-@media(orientation:landscape) and (max-height:500px){#land{max-width:820px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;gap:12px 24px}.fan{grid-row:1/5;height:78dvh}#land h1{font-size:34px}#land p{margin-top:6px;font-size:15px}#land .say{grid-row:2;grid-column:2}#land .end{grid-row:3;grid-column:2}}
+@media(min-width:860px) and (min-height:501px){#land{max-width:1000px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:64px;text-align:left}.fan{grid-row:1/5;height:min(60dvh,460px)}#land .say{grid-row:2;grid-column:2}#land .end{grid-row:3;grid-column:2;justify-items:start}#land .end button{min-width:300px}#land .end .bare{min-width:0}#land .bare{padding:0}}
+@media(orientation:landscape) and (max-height:500px){#land{max-width:820px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;gap:12px 24px}.fan{grid-row:1/5;height:78dvh}#land h1{font-size:34px}#land p{margin-top:6px;font-size:15px}#land .end .note{display:none}#land .say{grid-row:2;grid-column:2}#land .end{grid-row:3;grid-column:2}}
+#create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
+#createForm{display:grid;align-content:center;gap:14px;text-align:center;padding-bottom:8dvh}#createForm h1{font-size:32px}#createForm input{text-align:center;font-size:22px;min-height:64px}#createForm button{width:100%}
 </style>
 <main id="land" hidden>
   <div class="fan" aria-hidden="true"><div class="a"><svg viewBox="7 7 50 50"><circle cx="32" cy="32" r="25" fill="#240819"/><circle cx="32" cy="32" r="20" fill="none" stroke="#5a2a4b"/><circle cx="32" cy="32" r="15" fill="none" stroke="#5a2a4b"/><circle cx="32" cy="32" r="9" fill="#fff3df"/></svg></div><div class="b"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b>1984</b></div></div>
   <div class="say"><h1>Song bucket</h1><p>Friends drop in songs from their phones. You press play, and everyone guesses the year.</p></div>
-  <div class="end"><button class="hot" id="begin">Start a bucket</button><button class="bare" data-about>How it works</button><p class="note" style="margin:0">Joining a friend? Scan the code on their screen.</p></div>
+  <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a bucket</button><button class="bare" data-about>How it works</button><p class="note" style="margin:0">Joining a friend? Scan the code on their screen.</p></div>
+</main>
+<main id="create" hidden>
+  <button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button>
+  <form id="createForm"><h1>Name your bucket</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="28" autocomplete="off" aria-label="Bucket name" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button></form>
 </main>
 <style>
 /* ---- main screen: header, stage, controls. Rows can't overlap: only the middle one flexes, and it scrolls if it must ---- */
 #host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
-.head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}
+.head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}.head .loud{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+#host[data-view=record] #bucketName,#host:not([data-view=record]) #count,#host:not([data-view=qr]) #exit{display:none}
 .cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
 .side>*{display:none}#host[data-view=qr] #lobby,#host[data-view=record] #lobby,#host[data-view=add] #addbox,#host[data-view=ai] #aibox{display:grid}
@@ -99,7 +106,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;font-size:15px;padding:0 14px;border-radius:22px}
 /* laptop and TV: card and lobby side by side */
 @media(min-width:860px) and (min-height:501px){
-  #host{max-width:1140px;padding-inline:36px;padding-block:20px}.cols{grid-template-columns:1fr 1fr;gap:64px}.pane{grid-area:auto}.game,.side{display:grid!important}#toQr,#go,#toRec{display:none}
+  #host{max-width:1140px;padding-inline:36px;padding-block:20px}.cols{grid-template-columns:1fr 1fr;gap:64px}.pane{grid-area:auto}.game,.side{display:grid!important}#toQr,#go,#toRec{display:none}#host #bucketName,#host #count{display:block!important;flex:none}#host #count{color:var(--soft);flex:1}#host #exit{display:flex!important}
   #qr{width:min(100dvh - 430px,320px)}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;height:calc(100dvh/1.5)}#qr{width:min(100dvh/1.5 - 430px,300px)}}
@@ -115,8 +122,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <main id="host" data-view="qr" hidden>
   <header class="head">
     <button class="icon" id="toRec" aria-label="Done"><svg class="i"><use href="#back-i"/></svg></button>
-    <b class="loud" id="count" aria-live="polite"></b>
+    <b class="loud" id="bucketName"></b><b class="loud" id="count" aria-live="polite"></b>
     <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
+    <button id="exit"><svg class="i"><use href="#exit-i"/></svg>Exit</button>
     <button class="icon" data-about aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button>
   </header>
   <div class="cols">
@@ -201,17 +209,17 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-photo"><button class="hot" id="photoOk">Use this photo</button><div class="pair" id="photoBtns"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div><button class="bare" id="noPhoto">Skip photo</button></div>
   <div class="foot s-songs"><button class="hot" id="songsOk">Skip for now</button></div>
   <div class="foot s-in"><button class="hot" id="more"><svg class="i"><use href="#plus-i"/></svg>Add more songs</button></div>
-  <div class="foot s-gone"><button class="hot" id="own">Start your own bucket</button></div>
+  <div class="foot s-gone"><button class="hot" id="own">Create your own bucket</button></div>
 </div></main>
 <dialog id="people" aria-label="People in the bucket"><h2 tabindex="-1" autofocus id="crowdT"></h2><ul id="crowd"></ul><button class="hot" data-close>Done</button></dialog>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="about" aria-label="Menu">
   <h2 tabindex="-1" autofocus>How it works</h2>
   <ol><li>Start a bucket on the phone or screen that plays the music.</li><li>Everyone scans the code and adds songs.</li><li>Press play and guess the year, artist and title.</li><li>Tap the card to reveal the answer.</li></ol>
-  <button id="everyone">See and remove people</button><button id="fresh">End bucket</button>
+  <button id="everyone">See and remove people</button><button id="fresh">Exit and delete bucket</button>
   <h2>Privacy</h2>
   <p>No accounts and no tracking. Names, photos and songs are encrypted before they leave your phone, so only people with the game's link can read them.</p>
-  <p>They travel through two public relays, HiveMQ and EMQX, which may keep the encrypted copy until the host ends the bucket. You can remove your photo at any time.</p>
+  <p>They travel through two public relays, HiveMQ and EMQX, which may keep the encrypted copy until the host deletes the bucket. You can remove your photo at any time.</p>
   <p>Song searches go to Apple and Deezer, who also provide the 30-second previews. AI requests go to Pollinations, and years are checked with MusicBrainz.</p>
   <button class="hot" id="aboutX">Close</button>
 </dialog>
@@ -230,8 +238,7 @@ const say=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="#'+n+'-i"/></svg>';
 
-let room=location.hash.slice(1),myHost=load('host',null),isHost=!room||room===myHost;
-if(!room)room=myHost;
+let room=location.hash.slice(1),myHost=load('host',null),isHost=!!room&&room===myHost;
 let clients=[],online=()=>clients.some(c=>c.connected);
 let R=null; // {topic,key} of the current bucket
 const te=new TextEncoder,td=new TextDecoder,b64=u=>{let x='';for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(x)},un64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
@@ -280,7 +287,7 @@ function receivePhoto(o){
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
   if(o.n)people[o.pid]=str(o.n,24);save('people:'+room,people);save('photos:'+room,photos);if(cur)pictures(cur);tell();drawHost();
 }
-let tellT;function tell(){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;send('/n',{n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,host:load('joined:'+room,0)?load('name',''):''})},300)}
+let tellT;function tell(){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;send('/n',{n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,b:load('bname:'+room,''),host:load('joined:'+room,0)?load('name',''):''})},300)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,{...s,k,names:[s.by],pids:s.pid?[s.pid]:[]})}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
@@ -305,7 +312,7 @@ $('sureY').onclick=()=>{answer(true);answer=null;$('sure').close()};$('sureN').o
 $('who').onclick=$('everyone').onclick=()=>{$('about').close();drawCrowd();$('people').showModal()};
 function drawHost(){
   const n=deck().length,r=remaining().length;
-  $('count').textContent=cur?Math.max(1,n-r)+' of '+n:'Song bucket';
+  $('bucketName').textContent=load('bname:'+room,'')||'Song bucket';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
   const l=crowd(),names=l.map(e=>e.name==='AI'?'AI picks':e.name);
   $('who').replaceChildren(el('div',{className:'stack'},...l.slice(0,4).map(face)),
     el('p',{},el('b',{textContent:n?plural(n):'No songs yet'}),names.length>3?names.slice(0,2).join(', ')+' and '+(names.length-2)+' more':names.join(', ').replace(/, ([^,]*)$/,' and $1')));
@@ -366,18 +373,27 @@ $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
 $('toRec').onclick=()=>view('qr');
-$('begin').onclick=startRoom;
-$('fresh').onclick=async()=>{$('about').close();const n=deck().length;
-  if(await sure('End this bucket?',(n?'All '+plural(n)+' and everyone\'s photos are deleted':'The link stops working')+', and your friends are sent out. You can\'t undo this.','End bucket','Keep playing'))endRoom()};
-function startRoom(){
-  room=rid(16);isHost=true;save('host',room);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];audio.pause();$('title').textContent='';side(false);ring(0);
+const nameOf=c=>load('bname:'+c,'')||'your bucket';
+$('begin').onclick=()=>{history.pushState({st:'create'},'');creating()};
+$('createBack').onclick=()=>history.back();
+function creating(){const me=load('name','');$('bname').value=me?me+(/s$/i.test(me)?"' bucket":"'s bucket"):'';say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
+$('createForm').onsubmit=async e=>{e.preventDefault();const n=$('bname').value.trim();if(!n){say('cmsg','Give your bucket a name first.');$('bname').focus();return}
+  const old=load('host',null);if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
+  startRoom(n)};
+// a bucket this device already hosts
+function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});mine=load('mine:'+room,[]);cur=upcoming=null}
+$('resume').onclick=()=>{openOld();openHost();drawMine();connect()};
+$('fresh').onclick=$('exit').onclick=async()=>{$('about').close();const n=deck().length;
+  if(await sure('Exit and delete this bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete bucket','Stay'))endRoom()};
+function startRoom(n){
+  room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];audio.pause();$('title').textContent='';side(false);ring(0);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine()}
 function endRoom(){audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i)])wipe(t);
-  const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);clearTimeout(stT);say('net','');setTimeout(()=>old.forEach(c=>c.end()),2500);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','joined'])localStorage.removeItem(k+':'+was)}catch{}
+  const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);clearTimeout(stT);say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
+  try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','joined','bname'])localStorage.removeItem(k+':'+was)}catch{}
   landing()}
-function landing(){$('fresh').hidden=$('everyone').hidden=true;show('land')}
+function landing(){const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new bucket':'Create a bucket';$('fresh').hidden=$('everyone').hidden=true;show('land')}
 async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch{const t=el('textarea',{value:x});document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}}
 let cT;$('copy').onclick=async()=>{$('copy').lastChild.textContent=await copyText(link())?'Copied':'Copy failed';clearTimeout(cT);cT=setTimeout(()=>$('copy').lastChild.textContent='Copy link',2000)};
 $('mine').onclick=()=>{setStep(load('joined:'+room,0)?'songs':'name');view('add');$('addbox').scrollTop=0};
@@ -400,12 +416,12 @@ function setStep(st){if(step==='gone')return;step=st;const a=$('add');a.dataset.
   drawMe();drawMine();if(!$('guest').hidden)scrollTo(0,0);$('addbox').scrollTop=0;if(st==='name')$('name').focus({preventScroll:true})}
 // phone back button steps back through the screens instead of leaving
 function goStep(st){if(!isHost)history.pushState({st},'');setStep(st)}
-addEventListener('popstate',e=>{if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
+addEventListener('popstate',e=>{if(!room)return e.state?.st==='create'?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
 function gone(t,p){setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;for(const k of['mine','joined','done'])save(k+':'+room,k==='mine'?[]:0);mine=[]}
-function news(o){if(o.end)return gone('This bucket has ended','Thanks for playing. Start one yourself, and it\'s your turn to host.');
-  info={n:+o.n||0,p:+o.p||0,at:+o.at||0,host:str(o.host,24)};drawNews()}
+function news(o){if(o.end)return gone('The host deleted this bucket','All songs and photos in it are gone. Thanks for playing! You can create your own bucket now.');
+  info={n:+o.n||0,p:+o.p||0,at:+o.at||0,host:str(o.host,24),b:str(o.b,28)};drawNews()}
 function drawNews(){const h=info.host||'';
-  $('inviteT').textContent=h?'Join '+h+(/s$/i.test(h)?"' bucket":"'s bucket"):'Join the bucket';
+  $('inviteT').textContent=info.b?'Join '+info.b:h?'Join '+h+(/s$/i.test(h)?"' bucket":"'s bucket"):'Join the bucket';
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
   $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is on. Listen, and guess the year!':(info.n?plural(info.n)+' in the bucket. ':'')+(h||'The host')+' presses play when everyone is ready.'}
 $('toName').onclick=()=>goStep('name');
@@ -517,7 +533,7 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest
 /* ---------- boot ---------- */
 $('fresh').hidden=$('everyone').hidden=true;
 if(!room)landing();
-else{if(isHost){songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});openHost();drawMine()}
+else{if(isHost){openOld();openHost();drawMine()}
   else{show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews()}connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
