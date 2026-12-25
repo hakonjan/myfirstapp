@@ -2,172 +2,201 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Song bucket</title>
-<meta name="theme-color" content="#ffc928">
+<meta name="theme-color" content="#2a0c20">
 <meta name="description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
 <meta property="og:type" content="website"><meta property="og:title" content="Song bucket: guess the year of your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone adds songs from their phone, one screen plays them, and you guess the year, artist and title. Free, no app or account.">
 <meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
-@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(vendor/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Unbounded;font-weight:700;font-display:swap;src:url(vendor/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(vendor/unbounded-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(vendor/figtree-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
-@font-face{font-family:Unbounded;font-weight:700;font-display:swap;src:url(vendor/unbounded-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
-@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(vendor/unbounded-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
-:root{--bg:#ffc928;--ink:#211a45;--pink:#f2407b;--paper:#fffdf6;--soft:#ffe38a}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;min-height:100dvh;-webkit-tap-highlight-color:transparent}
-main{max-width:480px;margin:auto;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
-h1{font:900 34px/1.05 Unbounded,sans-serif;margin:0}h2{font:700 18px/1.2 Unbounded,sans-serif;margin:0}
-p{margin:0}
-button{font:700 17px Figtree,system-ui,sans-serif;color:inherit;border:0;border-radius:16px;min-height:52px;padding:0 20px;background:var(--paper);cursor:pointer}
-button.main{background:var(--ink);color:#fff}button.link{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 6px;min-height:44px;font-weight:600}
-button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-input{font:600 17px Figtree,system-ui,sans-serif;color:var(--ink);width:100%;min-height:54px;border:0;border-radius:16px;padding:0 18px;background:var(--paper)}
-.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}
-.top{justify-content:space-between}
-/* host: one frame, never scrolls */
-#host{height:100dvh;max-width:480px;overflow:hidden;gap:12px}
-.cols{flex:1;min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:flex;flex-direction:column;gap:12px}
-#host[data-view=record] .side,#host:not([data-view=record]) .play-pane{display:none}
-#host:not([data-view=add]) #addbox,#host:not([data-view=ai]) #aibox,#host[data-view=add] .invite,#host[data-view=ai] .invite{display:none}
-#aibox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:3px;margin:-3px}#aibox label{display:grid;gap:8px;font-weight:700}
-input[type=range]{padding:0;min-height:44px;background:none;accent-color:var(--ink)}
-.invite{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center}
-#addbox{flex:1;min-height:0;overflow-y:auto;padding:3px;margin:-3px}
-.slot{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
-.adder{display:flex;flex-direction:column;gap:14px}
-#toQr[hidden],#toRec[hidden]{display:none}
-@media(min-width:860px) and (min-height:501px){
-  #host{max-width:1120px;padding-inline:40px}
-  .cols{grid-template-columns:1fr 1fr;gap:56px}.pane{grid-area:auto;display:flex!important}
-  #toQr,#go{display:none}
-}
-/* TV: everything half as big again, to read from the sofa */
-@media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;height:calc(100dvh/1.5);min-height:0}}
-/* card */
-.scene{perspective:1400px;width:min(100cqw,calc(100cqh*5/7 - 10px));aspect-ratio:5/7}
-.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
-.card.shown{transform:rotateY(180deg)}.card.instant{transition:none}
-.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 0 -4px #211a4526}
-/* phone held sideways: controls beside the card */
-@media(orientation:landscape) and (max-height:500px){
-  #host{flex-direction:row-reverse;max-width:820px;gap:20px}#host>.top{flex-direction:column;align-items:stretch;justify-content:flex-start;width:130px;text-align:center}
-  .play-pane{flex-direction:row;gap:20px}.play-pane .slot{align-self:stretch}#next{min-width:140px;align-self:center}#gmsg{align-self:center;max-width:180px}
-  .invite{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:8px 20px}.invite .slot{grid-row:1/20;height:calc(100dvh - 36px)}.invite>:not(.slot){grid-column:2}.invite button{min-height:44px}
-}
-.front{container-type:inline-size;background:var(--pink);display:grid;place-items:center}
-.disc{width:84%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0 0 8%,#ffffff2b 12%,#fff0 18% 50%,#ffffff2b 62%,#fff0 70%),repeating-radial-gradient(circle,#211a45 0 4px,#312859 5px 6px)}
-.disc.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
-.play{position:absolute;width:34%;aspect-ratio:1;min-height:0;border-radius:50%;padding:0;background:var(--bg);display:grid;place-items:center}
-.play svg{width:42%;fill:var(--ink)}
-.bar{position:absolute;left:28px;right:28px;bottom:6.5cqw;height:8px;border-radius:4px;background:#ffffff4d;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
-.back{background:var(--paper);transform:rotateY(180deg);display:flex;flex-direction:column}
-.pics{flex:1 1 0;min-height:0;display:flex;gap:4px;background:var(--soft)}.pics img{flex:1;width:0;height:100%;object-fit:cover}
-.flipper{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border-radius:28px}.flipper:focus-visible{outline-offset:-6px}
-.tip{position:absolute;left:0;right:0;bottom:max(24px,12cqw);text-align:center;color:#fff;font-weight:700;font-size:min(19px,6.4cqw);pointer-events:none}
-.info{padding:14px 20px 18px;text-align:center}
-.back{container-type:inline-size}.year{font:900 19cqw/1 Unbounded,sans-serif;color:var(--pink)}
-.title{font-weight:700;font-size:21px;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}.by{font-size:14px;margin-top:6px;opacity:.75}
-.mini{position:absolute;right:14px;top:14px;width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);display:grid;place-items:center}.mini svg{width:22px;fill:var(--ink)}
-/* who is in */
-.people{display:flex;gap:14px;justify-content:safe center;overflow-x:auto;min-height:76px;scrollbar-width:none}.people>div{flex:none;width:58px;font-size:14px;line-height:1.2;text-align:center}
-.people .face-pic{width:44px;margin:0 auto 4px}.people b,.people span.n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.links{display:flex;justify-content:center;gap:18px}.links .link{font-size:15px;white-space:nowrap}
-#tray{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;border-radius:18px;padding:8px 8px 8px 18px;font-weight:700}#tray button{min-height:44px;color:var(--ink)}
-.adder.finding #mylist,.adder.finding #hint,.adder.finding .mine-head,.adder.finding #own,.adder.finding #next-up,.adder:not(.finding) #tray{display:none}
-dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:24px;overflow-y:auto}dialog::backdrop{background:#211a45b3}
-#about li{display:list-item;background:none;padding:0;border-radius:0}#about h2:focus{outline:0}dialog h2{margin:22px 0 8px}dialog h2:first-child{margin-top:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog p+p{margin-top:8px}dialog .main{width:100%;margin-top:22px}
-/* who is joining */
-.join{display:flex;flex-direction:column;gap:14px;text-align:center}
-.face-pic{width:min(56%,190px);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center}.face-pic svg{width:54%;fill:var(--ink);opacity:.35}.face-pic img{width:100%;height:100%;object-fit:cover}
-.me{display:flex;align-items:center;gap:10px;background:none;padding:0;min-height:44px;font:700 20px Unbounded,sans-serif;text-align:left}.me .face-pic{width:44px;margin:0;flex:none}
-@media(pointer:fine){#take{display:none}}
-a.link{display:grid;place-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:3px}
-/* lists */
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:8px}
-li img{width:52px;height:52px;border-radius:10px;background:var(--soft);flex:none}
-li .t{flex:1;line-height:1.25}li .t b,li .t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}li .t span{font-size:15px;opacity:.8}
-li button{min-height:44px;padding:0 14px;background:var(--ink);color:#fff;border-radius:12px}
-li button.x{background:none;color:var(--ink);padding:0 10px}
-li input{width:76px;flex:none;min-height:44px;padding:0;text-align:center;background:var(--soft);border-radius:12px}
-.qr{background:#fff;border-radius:24px;padding:5%;width:min(100cqw,100cqh,420px);aspect-ratio:1;box-sizing:border-box}.qr svg{display:block;width:100%;height:100%}
-.note{font-size:15px}.warn{background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px}
-#net{position:sticky;top:0;z-index:5;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;text-align:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-ext-full-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+/* A dim room at a party: dark plum ground, cream controls, and one loud card in a new color for every song */
+:root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--card:#ff6a4d;--gap:12px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--room);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--room);color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+::selection{background:var(--card);color:var(--ink)}
+h1,h2,p{margin:0}h1,h2,.loud{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}h1{font-size:28px}h2{font-size:20px}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+button,.btn{font:700 17px/1.15 Archivo,system-ui,sans-serif;color:var(--cream);background:var(--lift);border:0;border-radius:16px;min-height:52px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;touch-action:manipulation;text-decoration:none;transition:transform .12s,background-color .15s}
+button:active,.btn:active{transform:scale(.97)}
+.hot{background:var(--cream);color:var(--ink);min-height:60px;font-size:19px;font-weight:800}
+.bare{background:none;padding:0 8px;min-height:44px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+.icon{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;flex:none}
+@media(hover:hover){button:hover,.btn:hover{background:#582349}.hot:hover{background:#fff}.bare:hover{background:none;color:var(--cream)}}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}.hot:focus-visible{outline-color:var(--card)}
+label.f{display:grid;gap:8px;font-weight:700}
+input{font:600 17px Archivo,system-ui,sans-serif;color:var(--cream);caret-color:var(--card);background:var(--lift);border:2px solid transparent;border-radius:16px;width:100%;min-height:54px;padding:0 16px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:var(--soft);opacity:1}input:focus{outline:0;border-color:var(--cream)}
+input[type=range]{padding:0;background:none;border:0;min-height:44px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--cream)}input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:var(--cream)}
+.note{font-size:15px;color:var(--soft)}.msg{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pic{border-radius:50%;overflow:hidden;background:var(--lift);display:grid;place-items:center;flex:none;aspect-ratio:1}.pic svg{width:52%;fill:var(--soft)}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+#net{position:fixed;z-index:9;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:460px;margin:auto;text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<p class="warn" id="net" role="status" hidden></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play-i" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol><symbol id="pause-i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.500"/></symbol>
+<symbol id="qr-i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M20 20h-1"/></symbol><symbol id="more-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+<symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+</defs></svg>
+<p class="msg" id="net" role="status" hidden></p>
+<style>
+/* ---- main screen: header, stage, controls. Rows can't overlap: only the middle one flexes, and it scrolls if it must ---- */
+#host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
+.head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}
+.cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+#host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
+.side>*{display:none}#host[data-view=qr] #lobby,#host[data-view=record] #lobby,#host[data-view=add] #addbox,#host[data-view=ai] #aibox{display:grid}
+.side{grid-template-rows:minmax(0,1fr)}
+/* the card */
+.slot{min-height:0;container-type:size;display:grid;place-items:center;position:relative}
+#card{position:relative;width:min(100cqw,71cqh);height:min(140cqw,100cqh);container-type:inline-size;color:var(--ink)}
+.face{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card)}
+#front{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;padding:7cqw}
+#front .loud{font-size:9.500cqw;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw)}
+.disc{width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
+#prog{transition:stroke-dashoffset .25s linear}
+#back{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#pics{display:flex;min-height:0;background:var(--ink)}#pics img{flex:1;width:0;height:100%;object-fit:cover;display:block}
+.info{padding:3cqw 6cqw 5.500cqw;text-align:center}
+#year{font-size:27cqw;font-weight:900;font-stretch:112%;letter-spacing:-.05em;line-height:.95;font-variant-numeric:lining-nums}
+#title{font-size:max(17px,6cqw);font-weight:800;line-height:1.12;margin-top:1.500cqw}#artist{font-size:max(15px,4.800cqw);font-weight:600;line-height:1.200}#by{font-size:max(14px,4cqw);font-weight:600;margin-top:1.500cqw}
+#title,#artist,#by{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}#artist,#by{-webkit-line-clamp:1}
+#flip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:26px;z-index:1}#flip:active{transform:none}
+#gmsg{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;text-align:center}
+.dock{display:flex;gap:10px}.dock .hot{flex:1}.dock .icon{width:60px;height:60px;border-radius:18px}.dock .icon svg{width:30px;height:30px}
+/* lobby */
+#lobby{min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+.mid{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.mid>:first-child{margin-top:auto}.mid>:last-child{margin-bottom:auto}
+.ticket{flex:none;align-self:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px;display:grid;gap:12px;justify-items:center;text-align:center}
+#qr{width:clamp(132px,min(66vw,100dvh - 420px),320px);aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}#qr rect{fill:none}#qr path{fill:var(--ink)}
+.ticket button{width:100%;background:#f1dcc2;color:var(--ink);min-height:48px}@media(hover:hover){.ticket button:hover{background:#e8cfb0}}
+#intro{flex:none;text-align:center;max-width:32ch;align-self:center}
+#who{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px}.stack{display:flex;flex:none}.stack .pic{width:44px;border:3px solid var(--room)}.stack .pic+.pic{margin-left:-14px}#who p{line-height:1.25;font-size:15px}#who b{display:block;font-size:17px}
+.acts{display:grid;gap:10px}
+/* add songs and AI */
+#addbox,#aibox{min-height:0;overflow-y:auto;align-content:start;padding:2px;margin:-2px}#aibox{gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;font-size:15px;padding:0 14px;border-radius:22px}
+/* laptop and TV: card and lobby side by side */
+@media(min-width:860px) and (min-height:501px){
+  #host{max-width:1140px;padding-inline:36px;padding-block:20px}.cols{grid-template-columns:1fr 1fr;gap:64px}.pane{grid-area:auto}.game,.side{display:grid!important}#toQr,#go{display:none}
+  #qr{width:min(100dvh - 430px,320px)}
+}
+@media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;height:calc(100dvh/1.5)}#qr{width:min(100dvh/1.5 - 430px,300px)}}
+/* phone held sideways */
+@media(orientation:landscape) and (max-height:500px){
+  #host{max-width:900px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.head{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap}.head .loud{flex:1 0 100%;order:9}.cols{grid-column:1/3;grid-row:1}
+  .game{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.dock{align-self:end;flex-wrap:wrap}.dock .hot{flex:1 0 100%;order:-1}
+  #lobby{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.acts{align-self:end}.acts .pair{grid-template-columns:1fr}.acts button{min-height:46px}
+  .mid{flex-direction:row;align-items:center;justify-content:center}.mid>:first-child,.mid>:last-child{margin:0}#qr{width:min(100dvh - 168px,240px)}#who{flex-direction:column;text-align:center;flex:0 1 150px}
+  #addbox,#aibox{margin-right:225px}
+}
+</style>
 <main id="host" data-view="qr" hidden>
-  <div class="row top"><b id="count" aria-live="polite"></b>
-    <button id="toQr">Show QR</button><button id="toRec">Done</button></div>
+  <header class="head">
+    <button class="icon" id="toRec" aria-label="Done"><svg class="i"><use href="#back-i"/></svg></button>
+    <b class="loud" id="count" aria-live="polite"></b>
+    <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
+    <button class="icon" data-about aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button>
+  </header>
   <div class="cols">
-    <section class="pane play-pane" aria-label="Player">
-      <p class="warn" id="gmsg" role="status" hidden></p>
-      <div class="slot"><div class="scene"><div class="card" id="card">
-        <div class="face front" id="front"><div class="disc" id="disc"></div><button class="flipper" id="reveal" aria-label="Show the answer"></button><p class="tip" id="tip" hidden>Tap the card to reveal</p><button class="play" id="play" aria-label="Play"></button><div class="bar" id="bar"><i id="prog"></i></div></div>
-        <div class="face back" id="back" inert><div class="pics" id="pics"></div><button class="flipper" id="conceal" aria-label="Hide the answer"></button><button class="mini" id="mini" aria-label="Play"></button><div class="info"><div class="year" id="year"></div><div class="title" id="title"></div><div id="artist"></div><div class="by" id="by"></div></div></div>
-      </div></div></div>
-      <button class="main" id="next">Next song</button>
+    <section class="pane game" aria-label="Player">
+      <div class="slot"><div id="card">
+        <div class="face" id="front">
+          <p class="loud" id="ask">What year is it?</p>
+          <svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d" stroke-width="1"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g>
+            <path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/>
+            <g class="label"><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5" fill="#240819"/>
+            <circle id="prog" cx="100" cy="100" r="96.500" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
+          <p class="tap" id="tip">Tap the card to reveal</p>
+        </div>
+        <div class="face" id="back" hidden><div id="pics"></div><div class="info" aria-live="polite"><div id="year"></div><div id="title"></div><div id="artist"></div><div id="by"></div></div></div>
+        <button id="flip" aria-label="Show the answer"></button>
+      </div><p class="msg" id="gmsg" role="status" hidden></p></div>
+      <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button></div>
     </section>
-    <section class="pane side" aria-label="Add songs">
-      <div class="invite">
-        <h2>Scan to add songs</h2>
-        <div class="slot"><div class="qr" id="qr"></div></div>
-        <p id="intro">Everyone adds songs from their phone. Press play, hear 30 seconds, and guess the year, artist and title.</p>
-        <div class="people" id="who"></div>
-        <div class="row"><button class="grow" id="copy">Copy link</button><button class="grow" id="mine">Add my songs</button></div>
-        <button id="ai">Let AI pick songs</button>
-        <button class="main" id="go">Play</button>
-        <div class="links"><button class="link" id="fresh">Start over</button><button class="link" data-about>Help and privacy</button></div>
+    <section class="pane side" aria-label="Songs">
+      <div id="lobby">
+        <div class="mid">
+          <div class="ticket"><h2>Scan to add songs</h2><div id="qr"></div><button id="copy"><svg class="i"><use href="#link-i"/></svg><span>Copy link</span></button></div>
+          <p id="intro">Everyone adds songs from their phone. Then press play and guess the year.</p>
+          <div id="who"></div>
+        </div>
+        <div class="acts"><div class="pair"><button id="mine"><svg class="i"><use href="#plus-i"/></svg>Add songs</button><button id="ai"><svg class="i"><use href="#spark-i"/></svg>AI picks</button></div><button class="hot" id="go">Play</button></div>
       </div>
       <div id="addbox"></div>
       <form id="aibox">
-        <h1 style="font-size:26px">Let AI pick songs</h1>
-        <label>What kind of music?<input id="aiq" placeholder="80s rock music" maxlength="120" autocomplete="off"></label>
-        <label><span>Number of songs: <output id="ain">20</output></span><input type="range" id="aiNum" min="5" max="50" step="5" value="20"></label>
-        <button class="main" id="aiGo">Add songs</button>
-        <p class="warn" id="aimsg" role="status" hidden></p>
-        <p class="note">You won't see the titles, so you can play too. Your request goes to Pollinations, a free AI service.</p>
+        <h1>Let AI pick the songs</h1>
+        <label class="f">What kind of music?<input id="aiq" placeholder="80s rock" maxlength="120" autocomplete="off" enterkeyhint="go"></label>
+        <div class="chips" id="ideas"></div>
+        <label class="f"><span>How many? <output id="ain">20</output></span><input type="range" id="aiNum" min="5" max="50" step="5" value="20"></label>
+        <button class="hot" id="aiGo">Add 20 songs</button>
+        <p class="msg" id="aimsg" role="status" hidden></p>
+        <p class="note">You won't see the titles, so you can play too.</p>
       </form>
     </section>
   </div>
 </main>
-
+<style>
+/* ---- guests ---- */
+#guest{max-width:500px;margin:auto;min-height:100vh;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#join{display:grid;gap:14px;text-align:center}#preview{width:clamp(110px,24dvh,190px);margin:4px auto}#join input{text-align:center}
+#adder{display:grid;gap:14px}
+#me{background:none;padding:0;justify-content:flex-start;min-height:48px;font-size:20px;font-weight:800;justify-self:start}#me .pic{width:48px}
+.find{position:sticky;top:0;z-index:2;background:var(--room);padding:8px 0;margin:-8px 0}
+ul{list-style:none;margin:0;padding:0;display:grid}
+li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--lift)}li:last-child{border:0}
+li img{width:54px;height:54px;border-radius:10px;background:var(--lift);flex:none}.t{flex:1;line-height:1.250}.t b,.t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.t b{font-weight:700}.t span{font-size:15px;color:var(--soft)}
+li .icon.yes{background:var(--cream);color:var(--ink)}li input{width:78px;flex:none;min-height:46px;padding:0;text-align:center;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#tray{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);color:var(--ink);border-radius:20px;padding:8px 8px 8px 18px;font-weight:800;box-shadow:0 10px 24px #12030dcc}#tray button{min-height:46px;background:var(--ink);color:var(--cream)}
+.finding .rest,#adder:not(.finding) #tray{display:none}.rest{display:grid;gap:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;font-size:15px}.foot>*{font-size:15px}
+dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
+dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog button{width:100%;margin-top:12px;background:var(--line)}dialog .hot{margin-top:22px;background:var(--cream)}
+</style>
 <main id="guest" hidden><div id="add">
- <div class="join" id="join">
-  <h1 style="font-size:26px">Who's joining?</h1>
-  <input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name">
-  <div class="face-pic" id="preview"></div>
-  <p>Add a photo of yourself. It shows on the card when your song is revealed, and only people in this game can see it.</p>
-  <div class="row"><button class="grow" id="take">Take photo</button><button class="grow" id="upload">Upload photo</button></div>
+ <div id="join">
+  <h1>Join the game</h1>
+  <div class="pic" id="preview"></div>
+  <input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="done">
+  <p class="note" id="why">Add a photo and your face shows up when your song is revealed. Only people in this game can see it.</p>
+  <p class="msg" id="jmsg" role="status" hidden></p>
+  <button class="hot" id="joinOk">Join</button>
+  <div id="photoBtns" style="display:grid;gap:10px"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div>
   <input type="file" id="cam" accept="image/*" capture="user" hidden><input type="file" id="file" accept="image/*" hidden>
-  <p class="warn" id="jmsg" role="status" hidden></p>
-  <button class="main" id="joinOk">Continue</button>
-  <button class="link" id="joinSkip">Skip photo</button>
+  <button class="bare" id="joinSkip">Skip photo</button>
  </div>
- <div class="adder" id="adder" hidden>
-  <button class="me" id="me" aria-label="Change your name or photo"><span class="face-pic" id="mePic"></span><span id="meName"></span></button>
-  <input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist">
-  <p class="warn" id="amsg" role="status" hidden></p>
+ <div id="adder" hidden>
+  <button id="me" aria-label="Change your name or photo"><span class="pic" id="mePic"></span><span id="meName"></span></button>
+  <div class="find"><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
+  <p class="msg" id="amsg" role="status" hidden></p>
   <ul id="results"></ul>
-  <div class="row top mine-head"><h2 id="myhead"></h2><span class="note" id="total"></span></div>
-  <p class="note" id="hint">Check the year: remasters often show a later one. Tap it to fix it.</p>
-  <ul id="mylist"></ul>
-  <p class="note" id="next-up">That's it. The host plays the songs on the main screen, and you can keep adding more here.</p>
-  <div class="links" id="own"><a class="link" href="./">Start your own game</a><button class="link" data-about>Help and privacy</button></div>
+  <div class="rest">
+   <div class="bar"><h2 id="myhead"></h2><span class="note" id="total"></span></div>
+   <p class="note" id="hint"></p>
+   <ul id="mylist"></ul>
+ 
+  </div>
   <div id="tray"><span id="trayN" aria-live="polite"></span><button id="trayGo">See my songs</button></div>
  </div>
+<div class="foot"><a class="btn bare" id="own" href="./">Start your own game</a><button class="bare" data-about>Help and privacy</button></div>
 </div></main>
-<dialog id="about" aria-label="Help and privacy">
+<dialog id="about" aria-label="Menu">
   <h2 tabindex="-1" autofocus>How to play</h2>
-  <ol><li>Open Song bucket on the screen that plays the music.</li><li>Everyone scans the code and adds songs from their phone.</li><li>Press play and guess the year, artist and title.</li><li>Tap the card to reveal the answer.</li></ol>
+  <ol><li>Open Song bucket on the phone or screen that plays the music.</li><li>Everyone scans the code and adds songs.</li><li>Press play and guess the year, artist and title.</li><li>Tap the card to reveal the answer.</li></ol>
+  <button id="fresh">Start over with an empty bucket</button>
   <h2>Privacy</h2>
-  <p>There are no accounts and no tracking. Your name, photo and songs are encrypted before they leave your phone, so only people with the game's link can read them.</p>
-  <p>They travel through two public relay services, HiveMQ and EMQX, which may keep the encrypted copy until the host starts over. To remove your photo, tap your name.</p>
-  <p>Song searches go to Apple and Deezer, who also provide the 30-second previews. Requests for AI songs go to Pollinations, and years are checked with MusicBrainz.</p>
-  <button class="main" id="aboutX">Close</button>
+  <p>No accounts and no tracking. Names, photos and songs are encrypted before they leave your phone, so only people with the game's link can read them.</p>
+  <p>They travel through two public relays, HiveMQ and EMQX, which may keep the encrypted copy until the host starts over. To remove your photo, tap your name.</p>
+  <p>Song searches go to Apple and Deezer, who also provide the 30-second previews. AI requests go to Pollinations, and years are checked with MusicBrainz.</p>
+  <button class="hot" id="aboutX">Close</button>
 </dialog>
 <audio id="audio" preload="auto" playsinline></audio>
 <script src="vendor/mqtt.min.js"></script>
@@ -182,7 +211,7 @@ const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjk
 const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;scrollTo(0,0)};
 const say=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-const ICON={play:'<svg viewBox="0 0 24 24"><path d="M7 3v18l15-9z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>'};
+const icon=n=>'<svg class="i" aria-hidden="true"><use href="#'+n+'-i"/></svg>';
 
 let room=location.hash.slice(1),myHost=load('host',null),isHost=!room||room===myHost;
 if(!room)room=myHost;
@@ -239,17 +268,17 @@ const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
 const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
 const plural=n=>n===1?'1 song':n+' songs';
 function drawHost(){
-  const d=deck(),n=d.length,r=remaining().length;
-  $('count').textContent=cur?'Song '+Math.max(1,n-r)+' of '+n:n?plural(n)+' in the bucket':'Song bucket';
-  // everyone who joined, with how many songs they added
-  const g=new Map;for(const[p,name]of Object.entries(people))g.set(p,{name,p,c:0});
-  for(const s of Object.values(songs)){const k=s.pid||s.by,e=g.get(k)||{name:s.by,p:s.pid,c:0};e.name=s.by;e.c++;g.set(k,e)}
-  $('who').replaceChildren(...[...g.values()].map(e=>{const f=el('div',{className:'face-pic'});photos[e.p]?f.append(el('img',{src:photos[e.p],alt:''})):f.innerHTML=PERSON;
-    return el('div',{},f,el('b',{textContent:e.name}),el('span',{className:'n',textContent:plural(e.c)}))}));
-  $('intro').hidden=g.size>0;$('who').hidden=!g.size;$('go').hidden=!n;$('fresh').hidden=!g.size;
+  const n=deck().length,r=remaining().length;
+  $('count').textContent=cur?Math.max(1,n-r)+' of '+n:'Song bucket';
+  const g=new Map;for(const[p,name]of Object.entries(people))g.set(p,{name,p});
+  for(const s of Object.values(songs)){const k=s.pid||s.by;g.set(k,{name:s.by,p:s.pid})}
+  const l=[...g.values()].sort((x,y)=>!!photos[y.p]-!!photos[x.p]),names=l.map(e=>e.name);
+  $('who').replaceChildren(el('div',{className:'stack'},...l.slice(0,4).map(e=>{const f=el('div',{className:'pic'});photos[e.p]?f.append(el('img',{src:photos[e.p],alt:''})):f.innerHTML=PERSON;return f})),
+    el('p',{},el('b',{textContent:plural(n)}),names.length>3?names.slice(0,2).join(', ')+' and '+(names.length-2)+' more':names.join(', ').replace(/, ([^,]*)$/,' and $1')));
+  $('intro').hidden=l.length>0;$('who').hidden=!l.length;$('go').hidden=!n;$('fresh').hidden=!isHost||!l.length;
   $('next').disabled=$('play').disabled=!n;
-  $('go').textContent=cur?'Back to the game':'Play';
-  $('reveal').disabled=$('tip').hidden=!cur;$('next').textContent=!cur?'Play':r?'Next song':'Play all again';
+  $('go').textContent=cur?'Back to the game':'Play';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
+  $('flip').disabled=!cur;$('tip').textContent=cur?'Tap the card to reveal':n?'Press play to start':'Add songs to start';
 }
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
@@ -265,41 +294,51 @@ async function draw(){
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){played=[];cur=null;choose();if(!upcoming)return drawHost()}
   cur=upcoming;played.push(cur.k);save('played:'+room,played);upcoming=null;
-  const c=$('card');
-  if(c.classList.contains('shown')){flip(false);setTimeout(fill,350,cur)}else fill(cur);
-  $('prog').style.width='0';audio.pause();
+  audio.pause();ring(0);deal(cur);
   const mineNow=cur;
   if(cur.s==='d')await cur.ready;
   if(mineNow!==cur)return;
   audio.src=cur.p;start();choose();drawHost();
 }
-function flip(on){$('card').classList.toggle('shown',on);$('back').inert=!on;$('front').inert=on}
+// Only one side of the card exists on screen at a time: it turns edge-on, swaps, and turns back.
+let shown=false,run=0,last=null,dealing=false;const COLORS=['#ff6a4d','#ffc83d','#7fd6a8','#86c5ff','#ff9ec7','#c8a6ff'];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function side(on){shown=on;$('front').hidden=on;$('back').hidden=!on;$('flip').setAttribute('aria-label',on?'Hide the answer':'Show the answer')}
+function move(id,from,to,ms,easing){const a=$('card').animate([from,to],{duration:ms,easing,fill:'forwards'}),p=last;last=a;p?.cancel();return a.finished.then(()=>id===run,()=>false)}
+const turn=d=>({transform:'perspective(1100px) rotateY('+d+'deg)'}),slide=(x,d)=>({transform:'translateX('+x+'%) rotate('+d+'deg)'});
+async function flip(on){if(dealing||on===shown&&!last)return;const id=++run;if(still.matches)return side(on);
+  if(on!==shown){if(!await move(id,turn(0),turn(on?90:-90),110,'cubic-bezier(.4,0,1,.6)'))return;side(on)}
+  if(await move(id,turn(on?-90:90),turn(0),260,'cubic-bezier(.16,1,.3,1)')){last?.cancel();last=null}}
+async function deal(s){const id=++run,old=$('title').textContent;
+  if(!still.matches&&old){dealing=true;await move(id,slide(0,0),slide(-115,-9),150,'cubic-bezier(.4,0,1,.6)');if(id!==run)return}
+  side(false);fill(s);$('card').style.setProperty('--card',COLORS[played.length%COLORS.length]);dealing=false;
+  if(!still.matches&&old){if(await move(id,slide(115,9),slide(0,0),320,'cubic-bezier(.16,1,.3,1)')){last?.cancel();last=null}}}
+const ring=f=>$('prog').setAttribute('stroke-dashoffset',100-100*f);
 // photos of whoever added the song, or the album cover if nobody has one
-function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean),l=p.length?p.slice(0,3):s.art?[s.art]:[];$('pics').replaceChildren(...l.map(src=>el('img',{src,alt:''})))}
+function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean),l=p.length?p.slice(0,3):s.art?[s.art]:[];$('pics').replaceChildren(...l.map(src=>{const i=el('img',{src,alt:''});i.decode?.().catch(()=>{});return i}))}
 function fill(s){if(s!==cur)return;
 $('year').textContent=s.y||'?';$('title').textContent=s.t;$('artist').textContent=s.a;$('by').textContent=s.names.join()==='AI'?'Picked by AI':'Dropped in by '+s.names.join(' and ');
   pictures(s)}
-function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap the play button.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
-const sync=()=>{const on=!audio.paused&&!audio.ended;for(const b of[$('play'),$('mini')]){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Pause':'Play')}$('disc').classList.toggle('spin',on);if(on)say('gmsg','')};
+function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')say('gmsg','Tap play to start the clip.');else if(e.name!=='AbortError')say('gmsg','This clip would not play. Try the next song.')})}
+const sync=()=>{const on=!audio.paused&&!audio.ended,b=$('play');b.innerHTML=icon(on?'pause':'play');b.setAttribute('aria-label',on?'Pause':'Play the clip again');$('card').classList.toggle('on',on);if(on)say('gmsg','')};
 for(const e of['play','pause','ended'])audio.addEventListener(e,sync);sync();
-audio.addEventListener('timeupdate',()=>{$('prog').style.width=Math.min(100,audio.currentTime/(audio.duration||30)*100)+'%'});
+audio.addEventListener('timeupdate',()=>ring(Math.min(1,audio.currentTime/(audio.duration||30))));
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
 const toggle=()=>!cur?draw():audio.paused?start():audio.pause();
-$('play').onclick=$('mini').onclick=toggle;
-$('reveal').onclick=()=>{if(cur){flip(true);$('conceal').focus({preventScroll:true})}};
-$('conceal').onclick=()=>{flip(false);$('reveal').focus({preventScroll:true})};
+$('play').onclick=toggle;
+$('flip').onclick=()=>flip(!shown);
 $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
 $('toRec').onclick=()=>view('qr');
-let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove all songs';setTimeout(()=>{armed=0;$('fresh').textContent='Start over'},4000)}else{armed=0;$('fresh').textContent='Start over';newRoom()}};
+let armed;$('fresh').onclick=()=>{if(!armed){armed=1;$('fresh').textContent='Tap again to remove all songs';setTimeout(()=>{armed=0;$('fresh').textContent='Start over with an empty bucket'},4000)}else{armed=0;$('fresh').textContent='Start over with an empty bucket';newRoom()}};
 function newRoom(){
   if(isHost&&R)for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i),'/n'])clients.forEach(c=>c.publish(R.topic+t,'',{retain:true}));
   const old=clients;clients=[];R=null;setTimeout(()=>old.forEach(c=>c.end()),500);
-  room=rid(16);isHost=true;save('host',room);songs={};photos={};people={};played=[];cur=upcoming=null;mine=[];audio.pause();flip(false);
+  room=rid(16);isHost=true;save('host',room);songs={};photos={};people={};played=[];cur=upcoming=null;mine=[];audio.pause();$('about').close();$('title').textContent='';side(false);ring(0);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine();openAdd()}
 async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch{const t=el('textarea',{value:x});document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}}
-let cT;$('copy').onclick=async()=>{$('copy').textContent=await copyText(link())?'Copied':'Copy failed';clearTimeout(cT);cT=setTimeout(()=>$('copy').textContent='Copy link',2000)};
+let cT;$('copy').onclick=async()=>{$('copy').lastChild.textContent=await copyText(link())?'Copied':'Copy failed';clearTimeout(cT);cT=setTimeout(()=>$('copy').lastChild.textContent='Copy link',2000)};
 $('mine').onclick=()=>{openAdd();view('add');$('addbox').scrollTop=0};
 // keep the main screen awake
 const awake=()=>{if(isHost&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
@@ -312,7 +351,8 @@ let pid=load('pid','')||rid(10),photo=load('photo','');save('pid',pid);
 $('name').value=load('name','');
 const avatar=(id)=>photo?$(id).replaceChildren(el('img',{src:photo,alt:''})):$(id).innerHTML=PERSON;
 function drawMe(){avatar('preview');avatar('mePic');$('meName').textContent=$('name').value.trim();
-  $('joinOk').hidden=!photo;$('joinSkip').textContent=photo?'Remove photo':'Skip photo'}
+  $('joinOk').hidden=!photo;$('photoBtns').hidden=$('why').hidden=!!photo;$('joinSkip').textContent=photo?'Remove photo':'Skip photo'}
+if(matchMedia('(pointer:fine)').matches)$('take').hidden=true;$(($('take').hidden)?'upload':'take').classList.add('hot');
 function openAdd(edit){const j=edit||!load('joined:'+room,0);$('join').hidden=!j;$('adder').hidden=j;$('own').hidden=isHost;say('jmsg','');drawMe()}
 function joined(){
   const n=$('name').value.trim();if(!n){say('jmsg','Add your name first.');$('name').focus();return}
@@ -342,29 +382,31 @@ async function find(q){if(Date.now()>appleDown){try{const r=await apple(q);if(r.
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,600)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
 // results stay while songs are added, so several can be picked from one search
 let found=[];const mineHas=s=>mine.some(m=>m.s===s.s&&m.id===s.id);
-function drawFound(){$('adder').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const has=mineHas(s),b=el('button',{textContent:has?'Added':'Add',disabled:has});b.onclick=()=>addSong(s,b);
+const mark=(b,s)=>{const has=mineHas(s);b.innerHTML=icon(has?'check':'plus');b.classList.toggle('yes',has);b.setAttribute('aria-label',(has?'Remove ':'Add ')+s.t)};
+function drawFound(){$('adder').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const b=el('button',{className:'icon'});mark(b,s);
+  b.onclick=()=>{const m=mine.find(m=>m.s===s.s&&m.id===s.id);if(m)drop(m);else addSong(s);[...$('results').children].forEach((li,k)=>mark(li.lastChild,found[k]))};
   return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
 async function search(){const q=$('q').value.trim(),n=++qN;if(q.length<2){found=[];drawFound();return}
   try{const r=await find(q);if(n!==qN)return;say('amsg',r.length?'':'No songs found. Try the artist and title together.');
     found=r;drawFound()
   }catch{if(n===qN)say('amsg','Search did not answer. Wait a moment and try again.')}}
-async function addSong(s,b){
-  b.disabled=true;b.textContent='Added';
-  if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null);s.y=(r?.release_date||'').slice(0,4)}
-  const o={...s,i:rid(12),by:load('name','')||'Someone',pid};mine.unshift(o);put(o);
-  say('amsg','');drawMine()}
+async function addSong(s){
+  const o={...s,i:rid(12),by:load('name','')||'Someone',pid};mine.unshift(o);put(o);say('amsg','');drawMine();
+  if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null);o.y=(r?.release_date||'').slice(0,4);if(mine.includes(o)){put(o);drawMine()}}}
+function drop(s){mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine()}
 $('trayGo').onclick=()=>{$('q').value='';qN++;found=[];drawFound();($('host').hidden?window:$('addbox')).scrollTo(0,0)};
-function drawMine(){$('trayN').textContent=mine.length?plural(mine.length)+' added':'Nothing added yet';$('next-up').hidden=!mine.length||isHost;$('myhead').textContent=mine.length?'Your songs: '+mine.length:'No songs yet';$('hint').hidden=!mine.length;
+function drawMine(){const n=mine.length;$('trayN').textContent=n?plural(n)+' added':'Tap + to add';$('myhead').textContent=n?'Your songs':'No songs yet';
+  $('hint').textContent=n?'Check the years: remasters often show a later one. Tap a year to fix it.':'Search for a song or an artist, and add as many as you like.';
   $('mylist').replaceChildren(...mine.map(s=>{
     const y=el('input',{value:s.y,inputMode:'numeric',maxLength:4,placeholder:'Year',ariaLabel:'Year of '+s.t});
     y.onchange=()=>{if(/^(19|20)\d\d$/.test(y.value)){s.y=y.value;put(s)}else y.value=s.y};
-    const x=el('button',{className:'x',textContent:'Remove'});x.onclick=()=>{mine=mine.filter(m=>m!==s);save('mine:'+room,mine);send('/s/'+s.i,{i:s.i,del:1});if(isHost)receive({i:s.i,del:1});drawMine();
-      found.forEach((f,k)=>{const b=$('results').children[k]?.querySelector('button');if(b&&!mineHas(f)){b.disabled=false;b.textContent='Add'}})};
-    return el('li',{},el('div',{className:'t',style:'padding-left:8px'},el('b',{textContent:s.t}),el('span',{textContent:s.a})),y,x)}))}
+    const x=el('button',{className:'icon',innerHTML:icon('x')});x.setAttribute('aria-label','Remove '+s.t);x.onclick=()=>drop(s);
+    return el('li',{},el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a})),y,x)}))}
 
 /* ---------- AI picks (host only) ---------- */
 $('ai').onclick=()=>{say('aimsg','');view('ai')};
-$('aiNum').oninput=()=>$('ain').textContent=$('aiNum').value;
+$('aiNum').oninput=()=>{const n=$('aiNum').value;$('ain').textContent=n;$('aiGo').textContent='Add '+n+' songs'};
+for(const t of['80s rock','90s pop','2000s party','Eurovision','One-hit wonders'])$('ideas').append(el('button',{type:'button',textContent:t,onclick:()=>{$('aiq').value=t}}));
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),flat=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^\p{L}\p{N}]/gu,'');
 async function askAI(q,n){
   const have=deck().slice(-40).map(s=>s.t).join('; ');
@@ -406,7 +448,7 @@ let picking=false;$('aibox').onsubmit=async e=>{e.preventDefault();if(picking)re
       while(got<n&&at<list.length&&room===code)await Promise.all([1,2,3,4].map(worker))};
     await run(first);if(got<n)await run(spare);if(room!==code)return;
     if(got>=n){say('aimsg','');view(cur?'record':'qr')}
-    else say('aimsg',got?'Added '+got+' of '+n+'. Tap Add songs again for more.':'None of the songs had a clip. Try other words.')}
+    else say('aimsg',got?'Added '+got+' of '+n+'. Tap the button again for more.':'None of the songs had a clip. Try other words.')}
   catch{say('aimsg','The free AI did not answer. Wait a minute and try again.')}
   finally{picking=false;$('aiGo').disabled=false}};
 
