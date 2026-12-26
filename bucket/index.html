@@ -23,7 +23,8 @@ button:active,.btn:active{transform:scale(.97)}
 .hot{background:var(--cream);color:var(--ink);min-height:60px;font-size:19px;font-weight:800}
 .bare{background:none;padding:0 8px;min-height:44px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
 .icon{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;flex:none}
-@media(hover:hover){button:hover,.btn:hover{background:#582349}.hot:hover{background:#fff}.bare:hover{background:none;color:var(--cream)}.panel button:hover{background:#fff}.panel .hot:hover{background:#451535}.panel .bare:hover{background:none}}
+@media(hover:hover){button:hover,.btn:hover{background:#582349}.hot:hover{background:#fff}.bare:hover{background:none;color:var(--cream)}}
+@media(hover:hover){:is(.panel,#host #addbox,#sure) button:not(.stop):hover{background:#fff}:is(.panel,#host #addbox,#sure) :is(.hot.hot,.icon.yes):hover{background:#451535}:is(.panel,#host #addbox,#sure) .bare.bare:hover{background:none}}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}.hot:focus-visible{outline-color:var(--card)}
 label.f{display:grid;gap:8px;font-weight:700}
@@ -61,8 +62,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .gc.b{background:#7fd6a8;transform:translateX(-7%) rotate(4deg);display:grid;grid-template-rows:minmax(0,1fr) auto}.gc.b img{width:100%;height:100%;object-fit:cover;display:block;background:var(--lift)}
 .gc .gt{font-size:10.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04}.gc .ga{font-size:6.4cqw;font-weight:700;line-height:1.2;margin-top:1cqw}.gc .facts{font-size:5cqw}
 /* everything you read or press sits on its own solid panel */
-/* As light as the yellow and green cards, so it stands out from the covers with them */
-.panel{--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--card:#7a2f98;color:var(--cream);color-scheme:light;position:relative;width:100%;max-width:560px;background:#dcb0f5;border-radius:28px 28px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px}
+/* boxes on top of the covers are as light as the yellow and green cards, so they stand out with them. The room behind stays dark */
+.panel,#host #addbox,#sure{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;background:var(--room)}
+/* iPhone: Safari colours the strip behind its search bar like whatever is fixed to the bottom edge, so the box continues to the end of the screen */
+.edge{position:fixed;z-index:1;inset:auto 0 0;height:10px;background:#dcb0f5}@media(min-width:561px){.edge{display:none}}
+.panel{position:relative;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px}
 #land h1{font-size:clamp(32px,min(11vw,7dvh),56px);line-height:.98}#land .panel p{margin-top:8px;font-size:19px;font-weight:650;line-height:1.3}#land .end{display:grid;gap:6px}
 /* small phones: tighter, so the two cards stay big enough to see. */
 @media(max-height:620px) and (orientation:portrait) and (max-width:600px){.panel{padding-top:16px;gap:10px}#land h1{font-size:34px}#land .panel p{margin-top:5px;font-size:17px}#land .end button,#land #code,#land #codeGo{min-height:50px}#land .links .bare{min-height:36px}#codeForm{margin-top:4px;gap:5px}}
@@ -92,7 +96,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
     <div class="gc a"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/><path d="M100 3.500A96.500 96.500 0 0 1 183.600 148.200" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round"/></svg><p>Tap the card to reveal</p></div>
     <div class="gc b"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1738156684532-b79bfb589344?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.62&amp;fp-z=1.25&amp;w=720&amp;h=660&amp;q=70"><div class="info"><div class="gt">Dancing Queen</div><div class="ga">ABBA</div><dl class="facts"><dt>Album</dt><dd>Arrival</dd><dt>Year</dt><dd>1976</dd><dt>Dropped by</dt><dd>Leo</dd></dl></div></div>
   </div>
-  <div class="panel"><div class="say"><h1>Bop Bucket</h1><p>The music party game to uncover your friends' real music taste</p></div>
+  <div class="edge"></div><div class="panel"><div class="say"><h1>Bop Bucket</h1><p>The music party game to uncover your friends' real music taste</p></div>
   <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter code" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div></div>
 </main>
 <main id="create" hidden>
@@ -253,7 +257,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 @media(max-height:500px){.ask{gap:8px}.ask h1{font-size:24px}.foot{grid-auto-flow:column;grid-auto-columns:1fr}.foot button{min-height:52px;font-size:16px}.foot .pair{gap:8px}.state{padding:14px}.state .pic{width:52px}}
 .foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}
 /* the host adds songs in a solid panel in the place of the QR card */
-#host #addbox{background:var(--room);border-radius:26px;padding:16px;margin:0}#host .find{background:var(--room)}#host .foot{background:linear-gradient(transparent,var(--room) 14px);padding-bottom:0}.foot:has(>#songsOk[hidden]){display:none!important}
+#host #addbox{border-radius:26px;padding:16px;margin:0}#host .find{background:var(--room)}#host #addbox li{border-color:var(--line)}#host .foot{background:linear-gradient(transparent,var(--room) 14px);padding-bottom:0}.foot:has(>#songsOk[hidden]){display:none!important}
 .s-songs,.s-in{gap:14px}#addbox{align-content:stretch!important;grid-template-rows:1fr}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,32dvh,250px)}@media(max-height:500px){.s-welcome .fan{display:none}}
 .find{position:sticky;top:0;z-index:2;background:#2a0c20e6;padding:8px 16px;margin:-8px -16px}
 .state{background:var(--card);color:var(--ink);border-radius:26px;padding:22px 20px;text-align:center;justify-items:center;gap:10px}.state .pic{width:84px;background:var(--ink)}.state p{font-weight:600}
@@ -265,7 +269,7 @@ li .icon.yes{background:var(--cream);color:var(--ink)}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .finding .rest{display:none!important}.rest{gap:12px}
 dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
-dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px;background:var(--line)}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:var(--ink);font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
+dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:#240819;font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
 #menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
 .sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr;gap:12px}
 #menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}/* with a back arrow, the title sits in the middle, clear of both buttons */#menuBack:not([hidden])+h2{text-align:center}.sheet>.head{margin-bottom:6px}#menu .head{background:var(--room);min-height:48px}
@@ -275,7 +279,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 @media(hover:hover){.p-list button:hover{background:var(--lift)}}
 #crowd li .pic{width:48px}#crowd li button{min-height:44px;font-size:15px;padding:0 14px}
 @media(orientation:landscape) and (max-height:500px){.sheet{padding-inline:max(16px,env(safe-area-inset-left),50vw - 434px)}.p-list button{min-height:52px}.p-list #mExit{margin-top:8px}}
-@media(min-width:860px) and (min-height:501px){#menu{margin:auto;height:fit-content;max-height:calc(100dvh - 32px);max-width:520px;border-radius:26px;background:var(--lift)}.sheet{min-height:0;padding:20px 24px 26px}#menu .head{background:var(--lift)}#menu .icon,#crowd li button{background:var(--line)}#crowd li{border-color:var(--line)}#crowd li .pic{background:var(--line)}}
+@media(min-width:860px) and (min-height:501px){#menu{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);max-width:520px;border-radius:26px;background:var(--room)}.sheet{min-height:0;padding:20px 24px 26px}#crowd li{border-color:var(--line)}#host[data-view=add] #shut{background:#efdcfa!important;color:#240819!important}}@media(min-width:860px) and (min-height:501px) and (hover:hover){#menu button:hover,#host[data-view=add] #shut:hover{background:#fff!important}}
 
 </style>
 <main id="guest" hidden><div id="add" data-step="welcome">
