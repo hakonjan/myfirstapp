@@ -6,7 +6,7 @@
 <meta name="description" content="A music guessing game with your own songs. Everyone drops in songs from their phone, one screen plays them, and you guess. Free, no app or account.">
 <meta property="og:type" content="website"><meta property="og:title" content="Bop Bucket: the guessing game with your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone drops in songs from their phone, one screen plays them, and you guess. Free, no app or account.">
 <meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/bopbucket.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=3">
 <style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-ext-full-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
@@ -93,7 +93,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 </main>
 <main id="create" hidden>
   <button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button>
-  <form id="createForm"><h1>Name your Bucket</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="28" autocomplete="off" aria-label="Name of your Bucket" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></form>
+  <form id="createForm"><h1>Name your Bucket</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="24" autocomplete="off" aria-label="Name of your Bucket" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></form>
 </main>
 <main id="mix" hidden>
   <header class="head"><button class="icon" id="mixBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><b class="loud">Fill it with AI</b><button id="undo" hidden>Undo</button></header>
@@ -114,9 +114,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* ---- main screen: header, stage, controls. Rows can't overlap: only the middle one flexes, and it scrolls if it must ---- */
 #host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
 .head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}.head .loud{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.head .who{flex:1}.head .who b{display:block}#tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head .who{flex:1}.head .who b{display:block}/* while a song plays on a phone, the name gets both lines */[data-live][data-view=record] .head .who b{white-space:normal;font-size:17px;line-height:1.15;overflow-wrap:anywhere}[data-live][data-view=record] #tally{display:none}
+#tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* phone: the menu holds every action except play and the QR code. Closing anything is the X, where the menu button was */
-#exit,#help,.head .pg,#who,#mine,#shut,#host:not([data-view=record]) :is(#count,#toQr),#host[data-view=record] .head .who,#host[data-view=add] #menuB,#host[data-view=qr][data-live] #menuB,[data-live] #go{display:none}
+#exit,#help,.head .pg,#who,#mine,#shut,#host:not([data-view=record]) #toQr,#host[data-view=add] #menuB,#host[data-view=qr][data-live] #menuB,[data-live] #go{display:none}
 #host[data-view=add] #shut,#host[data-view=qr][data-live] #shut{display:flex}
 .cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
@@ -127,7 +128,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #card{position:relative;width:min(100cqw,71cqh);height:min(140cqw,100cqh);container-type:inline-size;color:var(--ink)}
 .face{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card)}
 #front{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;padding:7cqw}
-#front .loud{font-size:9.500cqw;text-align:center}#front .loud{grid-row:1}#front .tap{grid-row:3;font-weight:700;font-size:max(15px,4.600cqw)}
+#front .loud{font-size:9.500cqw;text-align:center}#front .loud{grid-row:1}#front .no{font-size:max(17px,6cqw)}
+#pics{grid-area:1/1}.info{grid-area:2/1}#noB{grid-area:1/1;place-self:start;margin:3.4cqw;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}
+#front .tap{grid-row:3;font-weight:700;font-size:max(15px,4.600cqw)}
 .disc{grid-row:2;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
 #prog{transition:stroke-dashoffset .25s linear}
 #back{display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -161,10 +164,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   .cols{grid-template-columns:minmax(0,1fr) calc(var(--qr) + 44px);gap:20px;width:100%;max-width:calc(var(--h)*1.7 + var(--qr) + 64px);margin:auto;height:100%}
   .pane{grid-area:auto;grid-template-rows:minmax(0,1fr)}.game,.side{display:grid!important}.side{position:relative;z-index:1}
   /* the bar: Bucket name and song count big, the host's own buttons small, Next song last */
-  #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who,#host #count{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #count{flex:none;color:var(--soft);margin-left:6px}.head .who b,#host #count{font-size:clamp(22px,2.5vw,32px)}#tally{font-size:18px;font-weight:600}[data-live] #tally{display:none}
+  #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #tally{display:none}#host .head .who b.loud{white-space:nowrap;line-height:1.3;font-size:clamp(22px,2.5vw,32px)}
   #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}
   /* the help pages are in the bar itself; only a narrow window falls back to one Help button */
-  #host .head>button{white-space:nowrap;flex:none;padding-inline:11px}#host>.head{gap:2px}#tally{margin-right:8px}
+  #host .head>button{white-space:nowrap;flex:none;padding-inline:11px}#host>.head{gap:2px}#host .head .who{margin-right:16px}
   @media(min-width:1240px){#host #help{display:none!important}}@media(max-width:1239px){#host .head>.pg{display:none!important}}
  
   .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
@@ -178,20 +181,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* laptop card, front: the record fills it */
 @container wide (min-aspect-ratio:4/5){
   #front{padding:3cqh 3cqw;grid-template-columns:minmax(0,1fr)}#front .loud{font-size:9cqh}#front .tap{font-size:max(16px,3.2cqh)}
+  #front .no{font-size:max(18px,min(5.4cqh,4.9cqw));grid-area:1/1;place-self:start}
   [data-live] #front .disc{grid-area:1/1/4/2}[data-live] #front .tap{grid-area:3/1;justify-self:start}
   #title{font-size:min(9.5cqw,7.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}
 }
 /* laptop card, back: picture on one half, text on the other. The name starts level with the top of the picture and the facts end level with its bottom */
 @container wide (min-aspect-ratio:23/20){
   #back{--p:3.6cqw;grid-template:min(100cqh - 2*var(--p),56cqw)/45cqw minmax(0,1fr);align-content:center;gap:var(--p);padding-inline:var(--p)}
-  #pics{border-radius:18px;overflow:hidden}
+  #pics{border-radius:18px;overflow:hidden}.info{grid-area:1/2}#noB{margin:1.4cqw;font-size:max(15px,2.3cqw)}
   .info{padding:0;display:flex;flex-direction:column}#title{font-size:6.7cqw;line-height:1;-webkit-line-clamp:4;margin-top:-.08em;padding-bottom:.16em}#title.long{font-size:5.1cqw;-webkit-line-clamp:5}#artist{font-size:3.7cqw;margin-top:.5cqw;-webkit-line-clamp:2}
   .facts{margin-top:auto;padding-top:1.8cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;--vh:calc(100dvh/1.5);--qr:min(var(--h) - 214px,20vw)}}
 /* phone held sideways */
 @media(orientation:landscape) and (max-height:500px){
-  #host{max-width:900px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}#host>.head{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}#host>.head :is(.who,#count){flex:1 0 100%;order:9}.cols{grid-column:1/3;grid-row:1}
+  #host{max-width:900px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}#host>.head{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}#host>.head .who{flex:1 0 100%;order:9}.cols{grid-column:1/3;grid-row:1}
   .game{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.dock{align-self:end;flex-wrap:wrap}.dock .hot{flex:1 0 100%;order:-1}
   #lobby{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 210px;gap:20px}.acts{align-self:end}.acts button{min-height:46px}
   .mid{flex-direction:row;align-items:center;justify-content:center}.mid>.ticket{margin:0}#qr{width:min(100dvh - 200px,240px)}.pin strong{font-size:30px}
@@ -200,7 +204,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 </style>
 <main id="host" data-view="qr" hidden>
   <header class="head">
-    <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div><b class="loud" id="count" aria-live="polite"></b>
+    <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div>
     <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
     <button id="exit">Exit</button><button id="help">Help</button><button class="pg" data-page="how">How it works</button><button class="pg" data-page="ideas">Game ideas</button><button class="pg" data-page="privacy">Privacy</button><button id="who">People</button><button id="mine">Add songs</button>
     <button class="icon" id="menuB" aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button><button class="icon" id="shut" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
@@ -209,14 +213,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
     <section class="pane game" aria-label="Player">
       <div class="slot"><div id="card">
         <div class="face" id="front">
-          <p class="loud" id="ask">Ready?</p>
+          <p class="loud" id="ask" aria-live="polite">Ready?</p>
           <svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d" stroke-width="1"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g>
             <path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/>
             <g class="label"><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5" fill="#240819"/>
             <circle id="prog" cx="100" cy="100" r="96.500" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
           <p class="tap" id="tip">Tap the card to reveal</p>
         </div>
-        <div class="face" id="back" hidden><div id="pics"></div><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl></div></div>
+        <div class="face" id="back" hidden><div id="pics"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl></div></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><p class="msg" id="gmsg" role="status" hidden></p></div>
       <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button></div>
@@ -407,25 +411,28 @@ let answer;function sure(title,text,yes,no){$('sureT').textContent=title;$('sure
 $('sureY').onclick=()=>{answer(true);answer=null;$('sure').close()};$('sureN').onclick=()=>$('sure').close();$('sure').onclose=()=>{answer?.(false);answer=null};
 // one panel with three pages. The back arrow shows only when the page was opened from the menu
 const PAGES={people:'People',how:'How it works',ideas:'Game ideas',privacy:'Privacy',info:'Help'};let backTo='list';
-function panel(page,from){const m=$('menu');m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();m.scrollTop=0;$('menuT').focus({preventScroll:true})}
+function panel(page,from){const m=$('menu');m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();m.scrollTop=0;fit($('menuT'));$('menuT').focus({preventScroll:true})}
 // links outside the panel open a page on its own, rows inside it can go back to the list they came from
 for(const b of document.querySelectorAll('[data-page]:not(dialog)'))b.onclick=()=>panel(b.dataset.page,b.closest('.p-info')?'info':b.closest('.p-list')?'list':undefined);
 $('who').onclick=()=>panel('people');$('menuB').onclick=()=>panel('list');$('menuBack').onclick=()=>panel(backTo);$('mPeople').onclick=()=>panel('people','list');$('help').onclick=()=>panel('info');$('menuX').onclick=()=>$('menu').close();
 $('mAdd').onclick=()=>{$('menu').close();$('mine').click()};$('mExit').onclick=()=>$('exit').click();
+// the whole name must be readable: shrink the text until it fits the space it has
+function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
+const fitName=()=>{fit($('bucketName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 function drawHost(){
   const n=deck().length,r=remaining().length;
-  $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
+  $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';if(cur&&onCard===cur)bopNo();
   const l=crowd();
 if($('menu').open)drawCrowd();
-  const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);
-  $('go').disabled=!n;$('ask').textContent=cur?'':n?'Ready?':'Add some songs';$('play').hidden=!cur;
+  const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);fitName();
+  $('go').disabled=!n;if(!cur){$('ask').className='loud';$('ask').textContent=n?'Ready?':'Add some songs'}$('play').hidden=!cur;
   $('next').disabled=$('play').disabled=!n;
   $('go').textContent=!n?'Waiting for songs':r===n?'Play':r?'Keep playing':'Play all again';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
-  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label','Play');$('tip').textContent=cur?'Tap the card to reveal':n?'Press play when everyone is in':'Friends join with the code';
+  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label','Play');$('tip').textContent=cur?'Tap the card to reveal':n?$('tally').textContent+'. Press play when everyone is in':$('tally').textContent||'Friends join with the code';
 }
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+'#'+room;
-const view=v=>$('host').dataset.view=v,home=()=>view(cur?'record':'qr');
+const view=v=>{$('host').dataset.view=v;fitName()},home=()=>view(cur?'record':'qr');
 function openHost(){show('host');$('addbox').append($('add'));
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const c=pinOf();$('pin').textContent=c.slice(0,3)+' '+c.slice(3);$('site').textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
@@ -460,7 +467,9 @@ const ring=f=>$('prog').setAttribute('stroke-dashoffset',100-100*f);
 // photos of whoever added the song, or the album cover if nobody has one
 function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean),l=p.length?p.slice(0,3):s.art?[s.art]:[];$('pics').replaceChildren(...l.map(src=>{const i=el('img',{src,alt:''});i.decode?.().catch(()=>{});return i}))}
 const FEAT=/\s*[(\[](?:feat\.?|ft\.?|featuring)\s+([^)\]]+)[)\]]/i;
-function fill(s){if(s!==cur)return;const ft=FEAT.exec(s.t)?.[1],al=(s.al||'').replace(FEAT,'');
+// the number belongs to the song, so it sits on the card, on both sides, and changes together with the card
+let onCard=null;function bopNo(){const n=deck().length,t='Bop #'+Math.max(1,n-remaining().length)+' of '+n;$('ask').className='loud no';$('ask').textContent=$('noB').textContent=t}
+function fill(s){if(s!==cur)return;onCard=s;bopNo();const ft=FEAT.exec(s.t)?.[1],al=(s.al||'').replace(FEAT,'');
 $('year').textContent=s.y||'?';const name=s.t.replace(FEAT,'');$('title').textContent=name;$('title').className=name.length>32||/\S{13}/.test(name)?'long':''; // the name is the answer, so a long one gets smaller instead of cut
 $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?' feat. '+ft:'');$('by').textContent=s.names.join(' and ');$('album').textContent=al;$('album').hidden=$('albumL').hidden=!s.al;
   pictures(s)}
@@ -488,7 +497,7 @@ $('codeForm').onsubmit=async e=>{e.preventDefault();const c=digits();if(knocking
   catch(e){say('codeMsg',e.message==='offline'?'You seem to be offline. Check your connection and try again.':'No open Bucket has that code. Check the digits, and that the host has the Bucket open.')}
   finally{knocking=false;$('codeGo').disabled=false;$('codeGo').textContent='Join'}};
 $('createBack').onclick=()=>history.back();
-function creating(){const me=load('name','');if(!$('bname').value)$('bname').value=me?me+(/s$/i.test(me)?"' Bucket":"'s Bucket"):'';say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
+function creating(){const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' Bucket":"'s Bucket");$('bname').value=!me?'':v.length>24?'My Bucket':v};say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
   if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
