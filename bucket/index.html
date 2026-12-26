@@ -393,7 +393,7 @@ async function knock(code){const d=await door(code),k=await pair(),p=await pubOf
     again=setInterval(()=>tmp.forEach(c=>c.connected&&c.publish(d+'/q',JSON.stringify({k:p,n}),{qos:1})),3500)})}
 
 async function connect(){
-  lineT=Date.now();
+  stopWait();lineT=Date.now();lost=false;
   setTimeout(status,0);
   clients.forEach(c=>c.end(true));clients=[];
   const code=room,r=await secrets(code),d=isHost?await door(pinOf()):'';if(code!==room)return;R=r;
@@ -412,7 +412,8 @@ async function connect(){
       else if(isHost)t.includes('/p/')?receivePhoto(o):receive(o)}).catch(()=>{})});
     return c});
 }
-let stT,lineT=0,lost=false;function status(){clearTimeout(stT);if(!room)return;if(online()){say('net','');if(lineT){track('connected',{seconds:secs(lineT),was_lost:lost});lineT=0;lost=false}}else stT=setTimeout(()=>{if(room&&!online()&&!lost){lost=true;lineT||=Date.now();track('connection_lost')}if(room&&!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
+// the countdown starts once and is not restarted by every failed try, or the message would never show
+let stT=0,lineT=0,lost=false;const stopWait=()=>{clearTimeout(stT);stT=0};function status(){if(!room)return stopWait();if(online()){stopWait();say('net','');if(lineT){track('connected',{seconds:secs(lineT),was_lost:lost});lineT=0;lost=false}}else if(!stT)stT=setTimeout(()=>{stT=0;if(room&&!online()&&!lost){lost=true;lineT||=Date.now();track('connection_lost')}if(room&&!online())say('net',isHost?'Not connected. New songs will arrive when you are back online.':'Not connected. Your songs are saved here and will be sent when you are back online.')},9000)}
 
 /* ---------- host ---------- */
 let songs={},photos={},people={},blocked={},played=[],cur=null,upcoming=null;
@@ -560,7 +561,7 @@ function startRoom(n){
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost();drawMine()}
 function endRoom(){track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i)])wipe(t);
-  const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);clearTimeout(stT);say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
+  const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','picks','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
   landing()}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
