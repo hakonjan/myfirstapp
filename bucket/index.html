@@ -417,7 +417,7 @@ function drawHost(){
   $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
   const l=crowd();
 if($('menu').open)drawCrowd();
-  const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'Waiting for friends':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);
+  const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);
   $('go').disabled=!n;$('ask').textContent=cur?'':n?'Ready?':'Add some songs';$('play').hidden=!cur;
   $('next').disabled=$('play').disabled=!n;
   $('go').textContent=!n?'Waiting for songs':r===n?'Play':r?'Keep playing':'Play all again';$('next').innerHTML=!cur?'Play':r?'Next song'+icon('next'):'Play all again';
