@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bop Drop</title>
+<title>Bop Bucket</title>
 <meta name="theme-color" content="#2a0c20">
 <meta name="description" content="A music guessing game with your own songs. Everyone drops in songs from their phone, one screen plays them, and you guess. Free, no app or account.">
-<meta property="og:type" content="website"><meta property="og:title" content="Bop Drop: the guessing game with your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone drops in songs from their phone, one screen plays them, and you guess. Free, no app or account.">
-<meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/bopdrop.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Bop Bucket: the guessing game with your friends' songs"><meta property="og:description" content="A music guessing game with your own songs. Everyone drops in songs from their phone, one screen plays them, and you guess. Free, no app or account.">
+<meta property="og:url" content="https://hakonjan.github.io/myfirstapp/bucket/"><meta property="og:image" content="https://hakonjan.github.io/myfirstapp/bucket/bopbucket.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=2">
 <style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -88,12 +88,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
     <div class="gc a"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/><path d="M100 3.500A96.500 96.500 0 0 1 183.600 148.200" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round"/></svg><p>Tap the card to reveal</p></div>
     <div class="gc b"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1738156684532-b79bfb589344?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.62&amp;fp-z=1.25&amp;w=720&amp;h=660&amp;q=70"><div class="info"><div class="gt">Dancing Queen</div><div class="ga">ABBA</div><dl class="facts"><dt>Album</dt><dd>Arrival</dd><dt>Year</dt><dd>1976</dd><dt>Dropped by</dt><dd>Leo</dd></dl></div></div>
   </div>
-  <div class="panel"><div class="say"><h1>Bop Drop</h1><p>Drop in songs from your phones. Press play, and start guessing.</p></div>
-  <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Drop</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter code" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div></div>
+  <div class="panel"><div class="say"><h1>Bop Bucket</h1><p>Drop in songs from your phones. Press play, and start guessing.</p></div>
+  <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter code" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div></div>
 </main>
 <main id="create" hidden>
   <button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button>
-  <form id="createForm"><h1>Name your Drop</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="28" autocomplete="off" aria-label="Name of your Drop" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></form>
+  <form id="createForm"><h1>Name your Bucket</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="28" autocomplete="off" aria-label="Name of your Bucket" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></form>
 </main>
 <main id="mix" hidden>
   <header class="head"><button class="icon" id="mixBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><b class="loud">Fill it with AI</b><button id="undo" hidden>Undo</button></header>
@@ -116,7 +116,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}.head .loud{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .head .who{flex:1}.head .who b{display:block}#tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* phone: the menu holds every action except play and the QR code. Closing anything is the X, where the menu button was */
-#exit,#help,#who,#mine,#shut,#host:not([data-view=record]) :is(#count,#toQr),#host[data-view=record] .head .who,#host[data-view=add] #menuB,#host[data-view=qr][data-live] #menuB,[data-live] #go{display:none}
+#exit,#help,.head .pg,#who,#mine,#shut,#host:not([data-view=record]) :is(#count,#toQr),#host[data-view=record] .head .who,#host[data-view=add] #menuB,#host[data-view=qr][data-live] #menuB,[data-live] #go{display:none}
 #host[data-view=add] #shut,#host[data-view=qr][data-live] #shut{display:flex}
 .cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
@@ -160,9 +160,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   #host{--vh:100dvh;--h:calc(var(--vh) - 96px);--qr:min(var(--h) - 214px,30vw);max-width:none;height:var(--vh);padding:16px 20px 20px;grid-template-rows:44px minmax(0,1fr);gap:16px;position:relative}
   .cols{grid-template-columns:minmax(0,1fr) calc(var(--qr) + 44px);gap:20px;width:100%;max-width:calc(var(--h)*1.7 + var(--qr) + 64px);margin:auto;height:100%}
   .pane{grid-area:auto;grid-template-rows:minmax(0,1fr)}.game,.side{display:grid!important}.side{position:relative;z-index:1}
-  /* the bar: bucket name and song count big, the host's own buttons small, Next song last */
+  /* the bar: Bucket name and song count big, the host's own buttons small, Next song last */
   #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who,#host #count{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #count{flex:none;color:var(--soft);margin-left:6px}.head .who b,#host #count{font-size:clamp(22px,2.5vw,32px)}#tally{font-size:18px;font-weight:600}[data-live] #tally{display:none}
   #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}
+  /* the help pages are in the bar itself; only a narrow window falls back to one Help button */
+  #host .head>button{white-space:nowrap;flex:none;padding-inline:11px}#host>.head{gap:2px}#tally{margin-right:8px}
+  @media(min-width:1240px){#host #help{display:none!important}}@media(max-width:1239px){#host .head>.pg{display:none!important}}
+ 
   .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
   #host[data-view=qr][data-live] #shut{display:none}#host[data-view=add] #shut{position:absolute;z-index:3;top:90px;right:34px;width:44px;height:44px;padding:0;border-radius:50%}
   #songsT{margin-right:56px;min-height:44px;align-content:center}
@@ -198,7 +202,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   <header class="head">
     <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div><b class="loud" id="count" aria-live="polite"></b>
     <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
-    <button id="exit">Exit</button><button id="help">Help</button><button id="who">People</button><button id="mine">Add songs</button>
+    <button id="exit">Exit</button><button id="help">Help</button><button class="pg" data-page="how">How it works</button><button class="pg" data-page="ideas">Game ideas</button><button class="pg" data-page="privacy">Privacy</button><button id="who">People</button><button id="mine">Add songs</button>
     <button class="icon" id="menuB" aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button><button class="icon" id="shut" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
   </header>
   <div class="cols">
@@ -256,9 +260,9 @@ dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max
 dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}dialog p+p{margin-top:8px}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px;background:var(--line)}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:var(--ink);font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
 #menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
 .sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr;gap:12px}
-#menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}#menu .head{background:var(--room);min-height:48px}
+#menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}/* with a back arrow, the title sits in the middle, clear of both buttons */#menuBack:not([hidden])+h2{text-align:center}.sheet>.head{margin-bottom:6px}#menu .head{background:var(--room);min-height:48px}
 .sheet>:not(.head){display:none}[data-page=list] .p-list,[data-page=people] .p-people,[data-page=info] .p-info,[data-page=how] .p-how,[data-page=ideas] .p-ideas,[data-page=privacy] .p-privacy{display:block}#menu[data-page=list] .p-info{display:none}
-#menu .p-how h2{margin:26px 0 8px}.p-ideas dl{margin:18px 0 0}.p-ideas dt{font-weight:850;font-stretch:108%;font-size:18px}.p-ideas dd{margin:2px 0 18px;text-wrap:pretty}.links{display:flex;justify-content:center;gap:2px 20px;flex-wrap:wrap}.links .bare.bare.bare{width:auto;padding:0;font-size:16px}
+#menu .p-how h2{margin:26px 0 8px}.p-ideas dl{margin:0}.p-how p,.p-privacy p{text-wrap:pretty}.p-ideas dt{font-weight:850;font-stretch:108%;font-size:18px}.p-ideas dd{margin:2px 0 18px;text-wrap:pretty}.links{display:flex;justify-content:center;gap:2px 20px;flex-wrap:wrap}.links .bare.bare.bare{width:auto;padding:0;font-size:16px}
 .p-list button{width:100%;min-height:64px;justify-content:flex-start;gap:14px;background:none;border-radius:0;padding:0 4px;font-size:19px;text-align:left;border-bottom:1px solid var(--lift)}.p-list span{flex:1;text-align:right;color:var(--soft);font-weight:600}.p-list span+svg{color:var(--soft);width:20px}.p-list #mExit{margin-top:28px;border:0;color:#ff8f78}
 @media(hover:hover){.p-list button:hover{background:var(--lift)}}
 #crowd li .pic{width:48px}#crowd li button{min-height:44px;font-size:15px;padding:0 14px}
@@ -268,9 +272,9 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 </style>
 <main id="guest" hidden><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
-  <section class="ask s-welcome"><h1 id="inviteT">Join the Drop</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
+  <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
-  <section class="ask s-photo"><h1 id="photoT">Add a photo</h1><div class="pic big" id="preview"></div><p class="note">Your face shows up when your song is revealed. Only people in this Drop can see it.</p><p class="msg" id="pmsg" role="status" hidden></p></section>
+  <section class="ask s-photo"><h1 id="photoT">Add a photo</h1><div class="pic big" id="preview"></div><p class="note">Your face shows up when your song is revealed. Only people in this Bucket can see it.</p><p class="msg" id="pmsg" role="status" hidden></p></section>
   <section class="ask s-gone"><h1 id="goneT"></h1><p id="goneP"></p></section>
   <section class="state s-in"><div class="pic" id="mePic"></div><h2 id="inT"></h2><p id="inP" aria-live="polite"></p></section>
   <h1 class="s-songs" id="songsT">Add your songs</h1>
@@ -280,25 +284,25 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="rest s-songs s-in"><p class="note" id="hint"></p><div class="s-songs"><h2 id="pickhead">Ready to drop</h2><ul id="picklist"></ul></div><h2 id="myhead">Dropped</h2><ul id="mylist"></ul></div>
   <button class="bare link s-in" id="edit">Change my name or photo</button><div class="s-in"><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
   <input type="file" id="cam" accept="image/*" capture="user"><input type="file" id="file" accept="image/*">
-  <div class="foot s-welcome"><button class="hot" id="toName">Join the Drop</button><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
+  <div class="foot s-welcome"><button class="hot" id="toName">Join the Bucket</button><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
   <div class="foot s-name"><button class="hot" id="toPhoto">Next</button></div>
   <div class="foot s-photo"><button class="hot" id="photoOk">Use this photo</button><div class="pair" id="photoBtns"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div><button class="bare" id="noPhoto">Skip photo</button></div>
   <div class="foot s-songs"><button class="hot" id="songsOk">Skip for now</button></div>
   <div class="foot s-in"><button class="hot" id="more"><svg class="i"><use href="#plus-i"/></svg><span id="moreT">Add more songs</span></button></div>
-  <div class="foot s-gone"><button class="hot" id="own">Create your own Drop</button></div>
+  <div class="foot s-gone"><button class="hot" id="own">Create your own Bucket</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
   <header class="head"><button class="icon" id="menuBack" aria-label="Back to menu"><svg class="i"><use href="#back-i"/></svg></button><h2 class="loud" id="menuT" tabindex="-1" autofocus></h2><button class="icon" id="menuX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button></header>
-  <nav class="p-list"><button id="mAdd"><svg class="i"><use href="#plus-i"/></svg>Add songs</button><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Drop</button></nav>
+  <nav class="p-list"><button id="mAdd"><svg class="i"><use href="#plus-i"/></svg>Add songs</button><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR code or the code under it.</p><ul id="crowd"></ul></div>
-  <div class="p-how"><ol><li>Create a Drop on the device that plays the music.</li><li>Invite friends to scan the QR code or type the code to enter your Drop and add songs.</li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol>
-  <h2>The format is open</h2><p>Guess the song, the player who dropped it, the artist, the album, the year, the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or not at all, and just shout it out!</p>
-  <h2>For a more strategic twist</h2><p>You get a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
-  <div class="p-ideas"><p>Agree on a theme before you drop your songs.</p><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>If you know, you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
-  <div class="p-privacy"><p>No accounts and no tracking. Names, photos and songs are encrypted, so only people in the Drop can read them. You can remove your photo at any time.</p>
-  <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Drop.</p>
+  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it.</li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol>
+  <h2>The format is open</h2><p>Guess the song, the player who dropped it, the artist, the album, the year, the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
+  <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
+  <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
+  <div class="p-privacy"><p>No accounts and no tracking. Names, photos and songs are encrypted, so only people in the Bucket can read them. You can remove your photo at any time.</p>
+  <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>Song searches go to Apple and Deezer, who provide the clips and covers. AI requests go to Pollinations, and MusicBrainz is used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
 </div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
@@ -318,7 +322,7 @@ const icon=n=>'<svg class="i" aria-hidden="true"><use href="#'+n+'-i"/></svg>';
 
 let room=location.hash.slice(1),myHost=load('host',null),isHost=!!room&&room===myHost;
 let clients=[],online=()=>clients.some(c=>c.connected);
-let R=null; // {topic,key} of the current bucket
+let R=null; // {topic,key} of the current Bucket
 const te=new TextEncoder,td=new TextDecoder,b64=u=>{let x='';for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(x)},un64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function secrets(code){const h=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(x)));
   const t=await h('songbucket topic '+code),k=await h('songbucket key '+code);
@@ -356,7 +360,7 @@ async function connect(){
     c.on('close',status);c.on('error',()=>{});
     let inbox=Promise.resolve();
     c.on('message',(t,m)=>{const x=m.toString();if(d&&t===d+'/q'){if(r===R)answerDoor(c,d,x,r).catch(()=>{});return}if(x)inbox=inbox.then(async()=>{const o=await unseal(x,r);if(r!==R)return;
-      if(t.includes('/k/')){if(!isHost)gone('You were removed','The host took you and your songs out of this Drop.')}
+      if(t.includes('/k/')){if(!isHost)gone('You were removed','The host took you and your songs out of this Bucket.')}
       else if(t.endsWith('/n')){if(!isHost)news(o)}
       else if(isHost)t.includes('/p/')?receivePhoto(o):receive(o)}).catch(()=>{})});
     return c});
@@ -385,14 +389,14 @@ function deck(){const m=new Map();for(const s of Object.values(songs)){const k=k
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
 const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
 const plural=n=>n===1?'1 song':n+' songs';
-// everyone in the bucket, those with a photo first
+// everyone in the Bucket, those with a photo first
 function crowd(){const g=new Map;for(const[p,name]of Object.entries(people))g.set(p,{name,p,c:0});
   for(const s of Object.values(songs)){const k=s.pid||s.by,e=g.get(k)||{p:s.pid,c:0};e.name=s.by;e.c++;g.set(k,e)}
   return[...g.values()].sort((x,y)=>!!photos[y.p]-!!photos[x.p])}
 const face=e=>{const f=el('div',{className:'pic'});photos[e.p]?f.append(el('img',{src:photos[e.p],alt:''})):f.innerHTML=e.name==='AI'?icon('spark'):PERSON;return f};
 function drawCrowd(){const l=crowd();$('nobody').hidden=l.length>0;
   $('crowd').replaceChildren(...l.map(e=>{const name=e.name==='AI'?'AI picks':e.name,x=el('button',{textContent:'Remove',ariaLabel:'Remove '+name});
-    x.onclick=async()=>{if(await sure('Remove '+name+'?',e.c?(e.c===1?'The song':'All '+e.c+' songs')+' from '+name+' will leave the Drop.':name+' has not added any songs yet.','Remove','Cancel'))remove(e)};
+    x.onclick=async()=>{if(await sure('Remove '+name+'?',e.c?(e.c===1?'The song':'All '+e.c+' songs')+' from '+name+' will leave the Bucket.':name+' has not added any songs yet.','Remove','Cancel'))remove(e)};
     return el('li',{},face(e),el('div',{className:'t'},el('b',{textContent:name}),el('span',{textContent:e.c?plural(e.c):'No songs yet'})),x)}))}
 function remove(e){for(const s of Object.values(songs))if(e.p?s.pid===e.p:!s.pid&&s.by===e.name){delete songs[s.i];wipe('/s/'+s.i)}
   if(e.p){delete people[e.p];delete photos[e.p];wipe('/p/'+e.p);
@@ -410,7 +414,7 @@ $('who').onclick=()=>panel('people');$('menuB').onclick=()=>panel('list');$('men
 $('mAdd').onclick=()=>{$('menu').close();$('mine').click()};$('mExit').onclick=()=>$('exit').click();
 function drawHost(){
   const n=deck().length,r=remaining().length;
-  $('bucketName').textContent=load('bname:'+room,'')||'Bop Drop';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
+  $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';$('count').textContent=cur?Math.max(1,n-r)+' of '+n:'';
   const l=crowd();
 if($('menu').open)drawCrowd();
   const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'Waiting for friends':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);
@@ -472,30 +476,30 @@ $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
 // closing with songs still waiting: offer to drop them, so nobody thinks they are in
-$('shut').onclick=async()=>{if($('host').dataset.view==='add'&&picks.length&&await sure(picks.length===1?'Drop your song first?':'Drop your '+picks.length+' songs first?',(picks.length===1?'It is':'They are')+' not in the Drop yet.','Drop '+plural(picks.length),'Not now'))dropPicks();closeAdd()};
+$('shut').onclick=async()=>{if($('host').dataset.view==='add'&&picks.length&&await sure(picks.length===1?'Drop your song first?':'Drop your '+picks.length+' songs first?',(picks.length===1?'It is':'They are')+' not in the Bucket yet.','Drop '+plural(picks.length),'Not now'))dropPicks();closeAdd()};
 const closeAdd=()=>{$('q').value='';qN++;found=[];drawFound();say('amsg','');home()};
-const nameOf=c=>load('bname:'+c,'')||'your Drop';
+const nameOf=c=>load('bname:'+c,'')||'your Bucket';
 $('begin').onclick=()=>{history.pushState({st:'create'},'');creating()};
 const digits=()=>$('code').value.replace(/\D/g,'').slice(0,6);let knocking=false;
 $('code').oninput=()=>{const c=digits();$('code').value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;say('codeMsg','');if(c.length===6)$('codeForm').requestSubmit()};
 $('codeForm').onsubmit=async e=>{e.preventDefault();const c=digits();if(knocking)return;if(c.length<6){say('codeMsg','The code has 6 digits. You find it on the host\'s screen.');$('code').focus();return}
   knocking=true;$('codeGo').disabled=true;$('codeGo').textContent='Joining';
   try{const to=await knock(c);try{sessionStorage.setItem('typed',to)}catch{}location.hash=to}
-  catch(e){say('codeMsg',e.message==='offline'?'You seem to be offline. Check your connection and try again.':'No open Drop has that code. Check the digits, and that the host has the Drop open.')}
+  catch(e){say('codeMsg',e.message==='offline'?'You seem to be offline. Check your connection and try again.':'No open Bucket has that code. Check the digits, and that the host has the Bucket open.')}
   finally{knocking=false;$('codeGo').disabled=false;$('codeGo').textContent='Join'}};
 $('createBack').onclick=()=>history.back();
-function creating(){const me=load('name','');if(!$('bname').value)$('bname').value=me?me+(/s$/i.test(me)?"' Drop":"'s Drop"):'';say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
-const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Drop a name first.');$('bname').focus()}return n};
+function creating(){const me=load('name','');if(!$('bname').value)$('bname').value=me?me+(/s$/i.test(me)?"' Bucket":"'s Bucket"):'';say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
+const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
-  if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Drop at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
+  if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
   startRoom(n);$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:''})}
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
-// a bucket this device already hosts
+// a Bucket this device already hosts
 function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null}
 $('resume').onclick=()=>{openOld();openHost();drawMine();connect()};
 $('exit').onclick=async()=>{const n=deck().length;
-  if(await sure('Exit and delete this Drop?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Drop','Stay')){$('menu').close();endRoom()}};
+  if(await sure('Exit and delete this Bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
   room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);ring(0);
   history.replaceState(null,'',location.pathname);connect();openHost();drawMine()}
@@ -510,7 +514,7 @@ Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Drop':'Create a Drop';show('land')}
+function landing(){wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
 $('mine').onclick=()=>{setStep(load('joined:'+room,0)?'songs':'name');view('add');$('addbox').scrollTop=0};
 // keep the main screen awake
 const awake=()=>{if(isHost&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
@@ -535,12 +539,12 @@ function setStep(st){if(step==='gone')return;step=st;const a=$('add');a.dataset.
 function goStep(st){if(!isHost)history.pushState({st},'');setStep(st)}
 addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
 function gone(t,p){setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
-function news(o){if(o.end)return gone('The host deleted this Drop','All songs and photos in it are gone. Thanks for playing! You can create your own Drop now.');
+function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   info={n:+o.n||0,p:+o.p||0,at:+o.at||0,host:str(o.host,24),b:str(o.b,28)};drawNews()}
 function drawNews(){const h=info.host||'';
-  $('inviteT').textContent=info.b?'Join '+info.b:h?'Join '+h+(/s$/i.test(h)?"' Drop":"'s Drop"):'Join the Drop';
+  $('inviteT').textContent=info.b?'Join '+info.b:h?'Join '+h+(/s$/i.test(h)?"' Bucket":"'s Bucket"):'Join the Bucket';
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
-  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is playing. Listen, and start guessing!':(info.n?plural(info.n)+' in the Drop. ':'')+(h||'The host')+' presses play when everyone is ready.'}
+  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is playing. Listen, and start guessing!':(info.n?plural(info.n)+' in the Bucket. ':'')+(h||'The host')+' presses play when everyone is ready.'}
 $('toName').onclick=()=>goStep('name');
 $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};
 $('toPhoto').onclick=()=>{const n=$('name').value.trim();if(!n){say('jmsg','Write your name first.');$('name').focus();return}save('name',n);goStep('photo')};
@@ -597,7 +601,7 @@ function drawMine(){const n=mine.length,p=picks.length,ok=$('songsOk');
     return el('li',{},el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)});
   $('pickhead').hidden=!p;$('picklist').replaceChildren(...rows(picks,unpick));$('myhead').hidden=!n;$('mylist').replaceChildren(...rows(mine,drop))}
 
-/* ---------- filling a new bucket with AI (host only) ---------- */
+/* ---------- filling a new Bucket with AI (host only) ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),flat=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^\p{L}\p{N}]/gu,'');
 let mix={asks:[],songs:[],no:[]},before=null,known=new Map,ask=0,size=20;
 // the AI answers with plain lines, numbered lines or a table
@@ -645,7 +649,7 @@ $('tweaks').append(...['More happy songs','Bigger hits','More variety','Harder t
 for(const b of document.querySelectorAll('.count button'))b.onclick=()=>{size=+b.dataset.n;drawMix();if(mix.songs.length>size){before=structuredClone(mix);mix.songs=mix.songs.slice(0,size);drawMix()}else if(mix.songs.length&&mix.songs.length<size&&!busyMix)request('More songs like these')};
 let busyMix=false;
 function drawMix(){const n=mix.songs.length;$('mixIntro').hidden=n>0||busyMix;$('mixBar').hidden=!n;$('mixN').textContent=plural(n);$('tweaks').hidden=!n||busyMix;$('undo').hidden=!before||busyMix;
-  $('aiGo').disabled=busyMix;$('mixDone').hidden=!n;$('mixDone').disabled=busyMix;$('mixDone').textContent='Done, create Drop';$('aiq').placeholder=n?'Ask for changes, like "more happy songs"':'80s rock for a party';
+  $('aiGo').disabled=busyMix;$('mixDone').hidden=!n;$('mixDone').disabled=busyMix;$('mixDone').textContent='Done, create Bucket';$('aiq').placeholder=n?'Ask for changes, like "more happy songs"':'80s rock for a party';
   for(const b of document.querySelectorAll('.count button'))b.setAttribute('aria-pressed',String(+b.dataset.n===size));
   $('mixList').classList.toggle('busy',busyMix);
   $('mixList').replaceChildren(...mix.songs.map(s=>{const x=el('button',{className:'icon',innerHTML:icon('x')});x.setAttribute('aria-label','Remove this song');x.disabled=busyMix;
